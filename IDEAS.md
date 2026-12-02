@@ -11,7 +11,7 @@ Cast must be in engine/approved.json. Approved: shiva, parvati, boy, ganesha, el
 - [ ] Shiva's wedding procession of ganas (Shiva Purana, Parvati Khanda)
 - [ ] Why devas and asuras churned the ocean (Bhagavata Purana 8.6): lead-in to Neelkantha
 - [ ] Why Shiva is called Bholenath: easily pleased by sincere devotion (story must be sourced, no folk-only tales)
-- [ ] Ganapati, lord of the ganas: what "gana" means (Shiva Purana)
+- [x] 007 Ganapati, lord of the ganas: what "gana" means (Shiva Purana)
 
 ## Waiting for a new approved character
 - Ganesha and Kartikeya's race around the world: needs Kartikeya and his peacock
