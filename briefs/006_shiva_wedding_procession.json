@@ -1,0 +1,842 @@
+{
+ "id": "006_shiva_wedding_procession",
+ "snake": "neck",
+ "title": {
+  "en": [
+   "When Lord Shiva Came",
+   "TO MARRY MATA PARVATI"
+  ],
+  "hi": [
+   "जब भगवान शिव",
+   "बारात लेकर आए"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": {
+    "en": "When Lord Shiva came to marry Mata Parvati, why did her mother faint?",
+    "hi": "भगवान शिव जब माता पार्वती से विवाह करने आए, तो उनकी माँ मूर्छित क्यों हो गईं?"
+   },
+   "cap": {
+    "en": "",
+    "hi": ""
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 43",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 43"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "kailash",
+    "sky": [
+     "dawn",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "front",
+      "pose": [
+       "hold",
+       "blessH",
+       0.15,
+       0.35
+      ],
+      "mood": "happy"
+     },
+     {
+      "who": "gana1",
+      "at": "front_left",
+      "yaw": 0.6,
+      "pose": "cheer"
+     },
+     {
+      "who": "gana2",
+      "at": "front_right",
+      "yaw": -0.6,
+      "pose": "cheer"
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "front"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva",
+      "gana1",
+      "gana2"
+     ],
+     "push": 0.1
+    }
+   }
+  },
+  {
+   "id": "setout",
+   "say": {
+    "en": "Lord Shiva said to his ganas: come with me, to the city of the mountain king.",
+    "hi": "तब भगवान शिव ने अपने गणों से कहा, मेरे साथ पर्वतराज के नगर चलो।"
+   },
+   "cap": {
+    "en": "*Lord Shiva* said to his ganas: | come with me, | to the city of | *the mountain king.*",
+    "hi": "तब *भगवान शिव* ने | अपने गणों से कहा, | मेरे साथ | *पर्वतराज के नगर* चलो।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 40",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 40"
+   },
+   "show": {
+    "kind": "send",
+    "leader": "shiva",
+    "group": [
+     "gana1",
+     "gana2",
+     "gana3"
+    ]
+   }
+  },
+  {
+   "id": "host",
+   "say": {
+    "en": "Crores of ganas went with him, and the gods, the sages, Bhagwan Vishnu and Bhagwan Brahma came too.",
+    "hi": "करोड़ों गण उनके साथ चले, देवता और ऋषि भी चले, और साथ में भगवान विष्णु और ब्रह्मा जी भी।"
+   },
+   "cap": {
+    "en": "*Crores of ganas* went with him, | and the gods, the sages, | *Bhagwan Vishnu* | *and Bhagwan Brahma* came too.",
+    "hi": "*करोड़ों गण* उनके साथ चले, | देवता और ऋषि भी चले, | और साथ में *भगवान विष्णु* | *और ब्रह्मा जी* भी।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 40",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 40"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "kailash",
+    "sky": [
+     "calm",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "deva1",
+      "at": "front_left",
+      "yaw": 0.3,
+      "pose": "namaste"
+     },
+     {
+      "who": "deva2",
+      "at": "front_far",
+      "pose": "namaste"
+     },
+     {
+      "who": "deva3",
+      "at": "front_right",
+      "yaw": -0.3,
+      "pose": "namaste"
+     },
+     {
+      "who": "sage1",
+      "at": "left",
+      "yaw": 0.4,
+      "pose": "namaste"
+     },
+     {
+      "who": "sage2",
+      "at": "right",
+      "yaw": -0.4,
+      "pose": "namaste"
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "front"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "deva1",
+      "deva3",
+      "sage1",
+      "sage2"
+     ],
+     "angle": "high"
+    }
+   }
+  },
+  {
+   "id": "delight",
+   "say": {
+    "en": "In the mountain king's city, Mata Parvati's mother Mena saw the splendid procession, and was delighted.",
+    "hi": "पर्वतराज के नगर में, माता पार्वती की माँ मेना ने यह भव्य बारात देखी, और वे प्रसन्न हुईं।"
+   },
+   "cap": {
+    "en": "In the mountain king's city, | Mata Parvati's mother *Mena* | saw the *splendid procession,* | and was delighted.",
+    "hi": "पर्वतराज के नगर में, | माता पार्वती की माँ *मेना* ने | यह *भव्य बारात* देखी, | और वे प्रसन्न हुईं।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 43",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 43"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "deva1",
+      "at": "left",
+      "yaw": 0.5,
+      "pose": "namaste"
+     },
+     {
+      "who": "deva2",
+      "at": "center",
+      "pose": "namaste"
+     },
+     {
+      "who": "deva3",
+      "at": "off_right",
+      "to": "right",
+      "walk": [
+       0,
+       0.5
+      ],
+      "yaw": -1.0
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "deva1",
+      "deva2",
+      "deva3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ganas",
+   "say": {
+    "en": "Then came Shiva's ganas, of every shape. Some had no faces, and some had many eyes.",
+    "hi": "फिर आए शिव के गण, हर तरह के रूप में। किसी का मुख नहीं था, तो किसी की कई आँखें थीं।"
+   },
+   "cap": {
+    "en": "Then came *Shiva's ganas,* | of every shape. | Some had *no faces,* | and some had *many eyes.*",
+    "hi": "फिर आए *शिव के गण,* | हर तरह के रूप में। | किसी का *मुख नहीं* था, | तो किसी की *कई आँखें* थीं।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 43",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 43"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "gold",
+     "dusk"
+    ],
+    "cast": [
+     {
+      "who": "gana1",
+      "at": "off_right",
+      "to": "right",
+      "walk": [
+       0,
+       0.5
+      ],
+      "yaw": -1.0,
+      "act": [
+       {
+        "do": "hop",
+        "height": 0.04
+       }
+      ]
+     },
+     {
+      "who": "gana2",
+      "at": "off_right",
+      "to": "center",
+      "walk": [
+       0.1,
+       0.6
+      ],
+      "yaw": -1.0
+     },
+     {
+      "who": "gana3",
+      "at": "off_right",
+      "to": "front_right",
+      "walk": [
+       0.2,
+       0.7
+      ],
+      "yaw": -1.0,
+      "act": [
+       {
+        "do": "hop",
+        "height": 0.04
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "gana1",
+      "gana2",
+      "gana3"
+     ],
+     "include_hidden": true
+    }
+   }
+  },
+  {
+   "id": "shiva",
+   "say": {
+    "en": "And in their midst was Lord Shiva, ash on his body, and the crescent moon in his matted hair.",
+    "hi": "उनके बीच में स्वयं भगवान शिव थे, शरीर पर भस्म, और जटाओं में चंद्रमा।"
+   },
+   "cap": {
+    "en": "And in their midst | was *Lord Shiva,* | *ash* on his body, | and the *crescent moon* | in his matted hair.",
+    "hi": "उनके बीच में | स्वयं *भगवान शिव* थे, | शरीर पर *भस्म,* | और *जटाओं में चंद्रमा।*"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 43",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 43"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "dusk",
+     "dusk"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "center",
+      "yaw": 0,
+      "pose": "hold"
+     },
+     {
+      "who": "gana1",
+      "at": "left",
+      "yaw": 0.6
+     },
+     {
+      "who": "gana2",
+      "at": "right",
+      "yaw": -0.6
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva",
+      "gana1",
+      "gana2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "faint",
+   "say": {
+    "en": "She trembled with fear, and fell to the ground, unconscious.",
+    "hi": "वे डर से काँप गईं, और बेहोश होकर गिर पड़ीं।"
+   },
+   "cap": {
+    "en": "She *trembled with fear,* | and fell to the ground, | *unconscious.*",
+    "hi": "वे डर से *काँप गईं,* | और *बेहोश* होकर | गिर पड़ीं।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 43",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 43"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "dusk",
+     "dusk"
+    ],
+    "cast": [],
+    "fx": [
+     {
+      "kind": "dim"
+     },
+     {
+      "kind": "tint",
+      "rgb": [
+       0.92,
+       0.9,
+       1
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [],
+     "spot": "door",
+     "angle": "high"
+    }
+   },
+   "dark": true,
+   "pause": 0.5
+  },
+  {
+   "id": "refuse",
+   "say": {
+    "en": "When she woke, she cried: my daughter will not be given to Shiva!",
+    "hi": "होश आने पर वे रो पड़ीं, मेरी बेटी का विवाह शिव से नहीं होगा!"
+   },
+   "cap": {
+    "en": "When she woke, she cried: | *my daughter will not* | *be given to Shiva!*",
+    "hi": "होश आने पर वे रो पड़ीं, | *मेरी बेटी का विवाह* | *शिव से नहीं होगा!*"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 44",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 44"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "dusk",
+     "calm"
+    ],
+    "cast": [],
+    "fx": [
+     {
+      "kind": "dim"
+     }
+    ],
+    "cam": {
+     "frame": [],
+     "spot": "door",
+     "angle": "front",
+     "push": 0.1
+    }
+   },
+   "dark": true
+  },
+  {
+   "id": "devotion",
+   "say": {
+    "en": "But Mata Parvati said: Shiva is the Supreme Lord himself, the source of all.",
+    "hi": "पर माता पार्वती ने कहा, भगवान शिव ही परमेश्वर हैं, सब कुछ उन्हीं से है।"
+   },
+   "cap": {
+    "en": "But *Mata Parvati* said: | Shiva is *the Supreme Lord* himself, | *the source of all.*",
+    "hi": "पर *माता पार्वती* ने कहा, | *भगवान शिव* ही परमेश्वर हैं, | *सब कुछ उन्हीं से है।*"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 44",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 44"
+   },
+   "show": {
+    "kind": "portrait",
+    "who": "parvati",
+    "pose": "namaste",
+    "mood": "calm",
+    "sky": [
+     "calm",
+     "gold"
+    ]
+   }
+  },
+  {
+   "id": "condition",
+   "say": {
+    "en": "At last Mena said: if he takes a lovely form, I will give my daughter to him.",
+    "hi": "आखिर मेना ने कहा, यदि वे सुंदर रूप धारण करें, तो मैं अपनी बेटी उन्हें दूँगी।"
+   },
+   "cap": {
+    "en": "At last Mena said: | if he takes | *a lovely form,* | I will give my daughter to him.",
+    "hi": "आखिर मेना ने कहा, | यदि वे *सुंदर रूप* धारण करें, | तो मैं अपनी बेटी | उन्हें दूँगी।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 44",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 44"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "calm",
+     "gold"
+    ],
+    "cast": [],
+    "cam": {
+     "frame": [],
+     "spot": "door",
+     "angle": "high"
+    }
+   }
+  },
+  {
+   "id": "form",
+   "say": {
+    "en": "Then Lord Shiva appeared young and smiling, his face as bright as a thousand moons.",
+    "hi": "तब भगवान शिव युवा रूप में, मुस्कुराते हुए प्रकट हुए, उनका मुख हज़ार चंद्रमाओं जैसा उज्ज्वल था।"
+   },
+   "cap": {
+    "en": "Then *Lord Shiva* appeared | *young and smiling,* | his face as bright | as *a thousand moons.*",
+    "hi": "तब *भगवान शिव* युवा रूप में, | *मुस्कुराते हुए* प्रकट हुए, | उनका मुख | *हज़ार चंद्रमाओं* जैसा उज्ज्वल था।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 46",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 46"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "calm",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "center",
+      "pose": [
+       "hold",
+       "blessH",
+       0.35,
+       0.5
+      ],
+      "mood": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "fx": [
+     {
+      "kind": "light",
+      "on": "shiva",
+      "color": "gold",
+      "from": 0.1
+     },
+     {
+      "kind": "sparkle",
+      "on": "shiva",
+      "from": 0.1,
+      "to": 0.9
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva"
+     ],
+     "fit_h": 0.62,
+     "push": 0.12
+    }
+   },
+   "bells": [
+    0.1
+   ]
+  },
+  {
+   "id": "welcome",
+   "say": {
+    "en": "Mena forgot all her grief, and joyfully waved the holy lamps to welcome him.",
+    "hi": "मेना अपना सारा दुख भूल गईं, और प्रसन्न होकर उन्होंने आरती उतारकर उनका स्वागत किया।"
+   },
+   "cap": {
+    "en": "Mena *forgot all her grief,* | and joyfully waved | *the holy lamps* | to welcome him.",
+    "hi": "मेना अपना *सारा दुख* भूल गईं, | और प्रसन्न होकर | उन्होंने *आरती उतारकर* | उनका स्वागत किया।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 46",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 46"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "center",
+      "yaw": 0,
+      "pose": [
+       "hold",
+       "blessH",
+       0.2,
+       0.4
+      ],
+      "mood": "happy"
+     },
+     {
+      "who": "deva1",
+      "at": "left",
+      "yaw": 0.9,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     },
+     {
+      "who": "deva2",
+      "at": "right",
+      "yaw": -0.9,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva",
+      "deva1",
+      "deva2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wed",
+   "say": {
+    "en": "And so, Lord Shiva and Mata Parvati were married, and there was joy everywhere.",
+    "hi": "इस तरह भगवान शिव और माता पार्वती का विवाह हुआ, और चारों ओर आनंद छा गया।"
+   },
+   "cap": {
+    "en": "And so, | *Lord Shiva and Mata Parvati* | were married, | and there was *joy everywhere.*",
+    "hi": "इस तरह | *भगवान शिव और माता पार्वती* | का विवाह हुआ, | और चारों ओर *आनंद* छा गया।"
+   },
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Parvati Khanda 48",
+    "hi": "शिव पुराण, रुद्र संहिता, पार्वती खंड 48"
+   },
+   "show": {
+    "kind": "custom",
+    "set": "home",
+    "sky": [
+     "gold",
+     "dawn"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "step_right",
+      "yaw": -0.35,
+      "pose": [
+       "hold",
+       "blessH",
+       0.05,
+       0.25
+      ]
+     },
+     {
+      "who": "parvati",
+      "at": "step_left",
+      "yaw": 0.35,
+      "pose": [
+       "rest",
+       "bless",
+       0.1,
+       0.3
+      ],
+      "mood": "happy"
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva",
+      "parvati"
+     ],
+     "push": -0.12
+    }
+   },
+   "bells": [
+    0.05
+   ]
+  },
+  {
+   "id": "end",
+   "say": {
+    "en": "Har Har Mahadev!",
+    "hi": "हर हर महादेव!"
+   },
+   "cap": {
+    "en": "*Har Har Mahadev!*",
+    "hi": "*हर हर महादेव!*"
+   },
+   "no_claim": true,
+   "src": {
+    "en": "As told in the Shiva Purana",
+    "hi": "शिव पुराण के अनुसार"
+   },
+   "src_plain": true
+  }
+ ],
+ "pills": [
+  {
+   "line": "setout",
+   "a": 0.1,
+   "b": 0.6,
+   "on": "shiva",
+   "text": {
+    "en": "LORD SHIVA",
+    "hi": "भगवान शिव"
+   }
+  },
+  {
+   "line": "setout",
+   "a": 0.6,
+   "b": 1,
+   "on": "gana2",
+   "style": "or",
+   "text": {
+    "en": "SHIVA'S GANAS",
+    "hi": "शिव के गण"
+   }
+  },
+  {
+   "line": "host",
+   "a": 0.1,
+   "b": 0.6,
+   "on": "deva2",
+   "text": {
+    "en": "DEVAS",
+    "hi": "देवता"
+   }
+  },
+  {
+   "line": "delight",
+   "a": 0.3,
+   "b": 1,
+   "style": "gr",
+   "text": {
+    "en": "THE WEDDING PROCESSION",
+    "hi": "शिव की बारात"
+   }
+  },
+  {
+   "line": "devotion",
+   "a": 0.1,
+   "b": 0.9,
+   "on": "parvati",
+   "text": {
+    "en": "MATA PARVATI",
+    "hi": "माता पार्वती"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "Shiva Purana, Rudra Samhita, Parvati Khanda ch. 40, The marriage procession of Shiva (J. L. Shastri translation, wisdomlib) [setout: v.2; host: v.4, 24 to 25, 33, 43 to 49]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226104.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "setout",
+    "host"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Parvati Khanda ch. 43, Description of Shiva's wonderful sport (J. L. Shastri translation, wisdomlib) [delight: v.7; ganas: v.51 to 55; shiva: v.59 to 61; faint: v.58 to 64]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226107.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "hook",
+    "delight",
+    "ganas",
+    "shiva",
+    "faint"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Parvati Khanda ch. 44, Mena regains consciousness (J. L. Shastri translation, wisdomlib) [refuse: v.32; devotion: v.51 to 60 (v.53); condition: v.101]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226108.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "refuse",
+    "devotion",
+    "condition"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Parvati Khanda ch. 46, The arrival of the bridegroom (J. L. Shastri translation, wisdomlib) [form: v.5 to 11; welcome: v.3, 11 to 13]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226110.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "form",
+    "welcome"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Parvati Khanda ch. 48, Description of the marriage of Shiva and Parvati (J. L. Shastri translation, wisdomlib) [wed: v.37 to 43]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226112.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "wed"
+   ]
+  }
+ ],
+ "cover": {
+  "line": "wed",
+  "at": 0.6
+ },
+ "post": {
+  "en": {
+   "post_at": "2026-12-02T20:30:00+05:30",
+   "instagram_caption": "When Lord Shiva came to marry Mata Parvati, crores of ganas, the gods and the sages came with him 🙏\n\nHer mother Mena saw the ganas and Lord Shiva with ash on his body, and fainted. Mata Parvati said Shiva is the Supreme Lord himself. Then Lord Shiva appeared young and smiling, and Mena welcomed him with arati.\n\nTold from the Shiva Purana, Rudra Samhita, Parvati Khanda, chapters 40 to 48.\n\nWhich form of Lord Shiva do you love most?\n\n#kathaclay #shiva #parvati #shivapurana #mahadev",
+   "youtube_title": "When Lord Shiva Came to Marry Mata Parvati | Shiva Purana",
+   "youtube_description": "Lord Shiva set out to marry Mata Parvati with crores of ganas, the gods and the sages. Her mother Mena fainted at the sight, until Lord Shiva appeared young and smiling, bright as a thousand moons. Told as cute 3D clay animation, from the Shiva Purana.\n\nSources:\n• Shiva Purana, Rudra Samhita, Parvati Khanda, chapters 40, 43, 44, 46 and 48 (J. L. Shastri translation)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226104.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226107.html\n\n#Shiva #ShivaPurana #Shorts",
+   "youtube_tags": [
+    "Shiva",
+    "Parvati",
+    "Shiva Parvati wedding",
+    "Shiv ki baraat",
+    "Shiva Purana",
+    "Mahadev",
+    "Hindu stories",
+    "clay animation"
+   ]
+  },
+  "hi": {
+   "post_at": "2026-12-02T20:45:00+05:30",
+   "instagram_caption": "भगवान शिव जब माता पार्वती से विवाह करने चले, तो करोड़ों गण, देवता और ऋषि उनके साथ थे 🙏\n\nमाता मेना गणों को और भस्म लगाए भगवान शिव को देखकर मूर्छित हो गईं। माता पार्वती ने कहा, शिव ही परमेश्वर हैं। फिर भगवान शिव युवा और मुस्कुराते रूप में प्रकट हुए, और मेना ने आरती उतारकर उनका स्वागत किया।\n\nशिव पुराण, रुद्र संहिता, पार्वती खंड, अध्याय 40 से 48 के अनुसार।\n\nआपको भगवान शिव का कौन सा रूप सबसे प्रिय है?\n\n#kathaclayhindi #shiv #parvati #shivpuran #mahadev",
+   "youtube_title": "जब भगवान शिव बारात लेकर आए | शिव पुराण",
+   "youtube_description": "भगवान शिव करोड़ों गणों, देवताओं और ऋषियों के साथ माता पार्वती से विवाह करने चले। माता मेना यह देखकर मूर्छित हो गईं, फिर भगवान शिव हज़ार चंद्रमाओं जैसे उज्ज्वल, युवा रूप में प्रकट हुए। शिव पुराण की कथा, प्यारे 3D क्ले एनिमेशन में।\n\nSources:\n• शिव पुराण, रुद्र संहिता, पार्वती खंड, अध्याय 40, 43, 44, 46 और 48 (J. L. Shastri अनुवाद)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226104.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226107.html\n\n#शिव #ShivPuran #Shorts",
+   "youtube_tags": [
+    "शिव",
+    "पार्वती",
+    "शिव की बारात",
+    "शिव पार्वती विवाह",
+    "शिव पुराण",
+    "महादेव",
+    "Shiva",
+    "clay animation"
+   ]
+  }
+ }
+}

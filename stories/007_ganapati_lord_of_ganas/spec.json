@@ -1,0 +1,674 @@
+{
+ "id": "007_ganapati_lord_of_ganas",
+ "snake": "neck",
+ "throat": 2,
+ "title": {
+  "en": [
+   "Why Is Lord Ganesha",
+   "CALLED GANAPATI?"
+  ],
+  "hi": [
+   "भगवान गणेश को",
+   "गणपति क्यों कहते हैं?"
+  ]
+ },
+ "order": [
+  "hook",
+  "ganas",
+  "friends",
+  "bath",
+  "decide",
+  "create",
+  "guard",
+  "stop",
+  "son",
+  "chief",
+  "bow",
+  "name",
+  "own",
+  "end"
+ ],
+ "shots": {
+  "hook": {
+   "set": "kailash",
+   "cast": [
+    {
+     "who": "shiva",
+     "seated": true
+    },
+    {
+     "who": "ganesha",
+     "at": "front",
+     "act": [
+      {
+       "do": "hop",
+       "height": 0.05
+      },
+      {
+       "do": "head_tilt"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals",
+     "at": "front"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "shiva"
+    ],
+    "fit_h": 0.52,
+    "push": 0.1,
+    "center_y": 0.42
+   }
+  },
+  "ganas": {
+   "set": "kailash",
+   "sky": [
+    "calm",
+    "gold"
+   ],
+   "cast": [
+    {
+     "who": "shiva",
+     "seated": true,
+     "pose": [
+      "hold",
+      "blessH",
+      0.2,
+      0.4
+     ]
+    },
+    {
+     "who": "gana1",
+     "at": "front_left",
+     "yaw": 0.5,
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    },
+    {
+     "who": "gana2",
+     "at": "front",
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    },
+    {
+     "who": "gana3",
+     "at": "front_right",
+     "yaw": -0.5,
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "frame": [
+     "shiva",
+     "gana1",
+     "gana3"
+    ],
+    "push": 0.1
+   }
+  },
+  "friends": {
+   "set": "home",
+   "cast": [
+    {
+     "who": "parvati",
+     "at": "center",
+     "mood": "calm"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "parvati"
+    ],
+    "fit_h": 0.62
+   },
+   "sky": [
+    "calm",
+    "calm"
+   ]
+  },
+  "bath": {
+   "set": "home",
+   "sky": [
+    "calm",
+    "calm"
+   ],
+   "cast": [
+    {
+     "who": "shiva",
+     "at": "right",
+     "to": "door",
+     "walk": [
+      0.05,
+      0.6
+     ],
+     "pose": "hold"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "shiva"
+    ],
+    "angle": "right"
+   }
+  },
+  "decide": {
+   "set": "home",
+   "cast": [
+    {
+     "who": "parvati",
+     "at": "center",
+     "mood": "calm"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "parvati"
+    ],
+    "fit_h": 0.62
+   },
+   "sky": [
+    "calm",
+    "gold"
+   ]
+  },
+  "create": {
+   "set": "home",
+   "cast": [
+    {
+     "who": "parvati",
+     "at": "step_left",
+     "yaw": 0.45,
+     "pose": [
+      "rest",
+      "bless",
+      0.15,
+      0.35
+     ]
+    },
+    {
+     "who": "boy",
+     "at": "step_right",
+     "yaw": -0.35,
+     "act": [
+      {
+       "do": "appear",
+       "at": 0.35,
+       "dur": 0.35
+      }
+     ],
+     "eyes_closed": 0.7
+    }
+   ],
+   "fx": [
+    {
+     "kind": "sparkle",
+     "on": "boy",
+     "from": 0,
+     "to": 0.75
+    }
+   ],
+   "cam": {
+    "frame": [
+     "parvati",
+     "boy"
+    ],
+    "include_hidden": true
+   }
+  },
+  "guard": {
+   "set": "home",
+   "cast": [
+    {
+     "who": "parvati",
+     "at": "step_left",
+     "to": "inside",
+     "walk": [
+      0.05,
+      0.5
+     ],
+     "act": [
+      {
+       "do": "exit",
+       "at": 0.5
+      }
+     ]
+    },
+    {
+     "who": "boy",
+     "at": "right",
+     "to": "door",
+     "walk": [
+      0.4,
+      0.65
+     ],
+     "mood_to": [
+      "angry",
+      0.65
+     ],
+     "act": [
+      {
+       "do": "staff",
+       "mode": "block",
+       "from": 0.65
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "doors",
+     "open": 0,
+     "close": 0.6
+    }
+   ],
+   "cam": {
+    "frame": [
+     "boy",
+     "parvati"
+    ],
+    "angle": "right"
+   }
+  },
+  "stop": {
+   "set": "home",
+   "cast": [
+    {
+     "who": "shiva",
+     "at": "off_right",
+     "to": "right",
+     "walk": [
+      0,
+      0.5
+     ],
+     "pose": "hold",
+     "yaw": -1.0
+    },
+    {
+     "who": "boy",
+     "at": "door",
+     "yaw": 0.35,
+     "mood": "angry",
+     "talk": [
+      0.6,
+      0.95
+     ],
+     "act": [
+      {
+       "do": "staff",
+       "mode": "block"
+      }
+     ]
+    }
+   ],
+   "cam": {
+    "frame": [
+     "boy",
+     "shiva"
+    ],
+    "angle": "left"
+   }
+  },
+  "son": {
+   "set": "home",
+   "sky": [
+    "gold",
+    "gold"
+   ],
+   "cast": [
+    {
+     "who": "ganesha",
+     "at": "center",
+     "act": [
+      {
+       "do": "head_tilt"
+      }
+     ]
+    },
+    {
+     "who": "shiva",
+     "at": "right",
+     "yaw": -0.45,
+     "pose": [
+      "hold",
+      "blessH",
+      0.05,
+      0.25
+     ]
+    },
+    {
+     "who": "parvati",
+     "at": "left",
+     "yaw": 0.4,
+     "pose": [
+      "rest",
+      "bless",
+      0.1,
+      0.3
+     ]
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "shiva",
+     "parvati"
+    ]
+   }
+  },
+  "chief": {
+   "set": "kailash",
+   "cast": [
+    {
+     "who": "shiva",
+     "at": "front",
+     "mood": "happy",
+     "pose": [
+      "hold",
+      "blessH",
+      0.1,
+      0.3
+     ],
+     "talk": [
+      0.1,
+      0.9
+     ]
+    }
+   ],
+   "cam": {
+    "frame": [
+     "shiva"
+    ],
+    "fit_h": 0.62
+   }
+  },
+  "bow": {
+   "set": "home",
+   "sky": [
+    "gold",
+    "gold"
+   ],
+   "cast": [
+    {
+     "who": "ganesha",
+     "at": "center",
+     "act": [
+      {
+       "do": "lift",
+       "y": 0.4
+      }
+     ]
+    },
+    {
+     "who": "gana1",
+     "at": "front_left",
+     "yaw": "away",
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow",
+       "amount": 0.35
+      }
+     ],
+     "eyes": "closed"
+    },
+    {
+     "who": "gana2",
+     "at": "front_right",
+     "yaw": "away",
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow",
+       "amount": 0.35
+      }
+     ],
+     "eyes": "closed"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "seat",
+     "at": "center"
+    },
+    {
+     "kind": "petals",
+     "at": "center"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "gana1",
+     "gana2"
+    ],
+    "angle": "high"
+   }
+  },
+  "name": {
+   "set": "home",
+   "sky": [
+    "gold",
+    "gold"
+   ],
+   "cast": [
+    {
+     "who": "ganesha",
+     "at": "center",
+     "act": [
+      {
+       "do": "hop",
+       "height": 0.04
+      }
+     ]
+    },
+    {
+     "who": "gana1",
+     "at": "left",
+     "yaw": 0.9,
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    },
+    {
+     "who": "gana3",
+     "at": "right",
+     "yaw": -0.9,
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals",
+     "at": "center"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "gana1",
+     "gana3"
+    ],
+    "orbit": 0.2
+   }
+  },
+  "own": {
+   "set": "kailash",
+   "sky": [
+    "gold",
+    "gold"
+   ],
+   "cast": [
+    {
+     "who": "ganesha",
+     "at": "front",
+     "act": [
+      {
+       "do": "head_tilt"
+      }
+     ]
+    },
+    {
+     "who": "parvati",
+     "at": "front_left",
+     "yaw": 0.4,
+     "pose": [
+      "rest",
+      "bless",
+      0.1,
+      0.3
+     ],
+     "mood": "happy"
+    },
+    {
+     "who": "gana2",
+     "at": "front_right",
+     "yaw": -0.6,
+     "pose": "namaste",
+     "act": [
+      {
+       "do": "bow"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals",
+     "at": "front"
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "parvati",
+     "gana2"
+    ]
+   }
+  },
+  "end": {
+   "set": "home",
+   "sky": [
+    "gold",
+    "dawn"
+   ],
+   "cast": [
+    {
+     "who": "ganesha",
+     "at": "center",
+     "act": [
+      {
+       "do": "lift",
+       "y": 0.4
+      },
+      {
+       "do": "head_tilt"
+      }
+     ]
+    },
+    {
+     "who": "shiva",
+     "at": "right",
+     "yaw": -0.3,
+     "pose": [
+      "hold",
+      "blessH",
+      0,
+      0.2
+     ]
+    },
+    {
+     "who": "parvati",
+     "at": "left",
+     "yaw": 0.3,
+     "pose": [
+      "rest",
+      "bless",
+      0,
+      0.2
+     ]
+    }
+   ],
+   "cam": {
+    "frame": [
+     "ganesha",
+     "shiva",
+     "parvati"
+    ],
+    "push": -0.15
+   },
+   "fx": [
+    {
+     "kind": "seat",
+     "at": "center"
+    },
+    {
+     "kind": "petals",
+     "at": "center"
+    }
+   ]
+  }
+ },
+ "pills": [
+  {
+   "line": "ganas",
+   "a": 0.1,
+   "b": 0.5,
+   "on": "shiva",
+   "text": {
+    "en": "LORD SHIVA",
+    "hi": "भगवान शिव"
+   }
+  },
+  {
+   "line": "friends",
+   "a": 0.1,
+   "b": 0.9,
+   "on": "parvati",
+   "text": {
+    "en": "MATA PARVATI",
+    "hi": "माता पार्वती"
+   }
+  },
+  {
+   "line": "son",
+   "a": 0.5,
+   "b": 1,
+   "style": "or",
+   "text": {
+    "en": "SHRI GANESHA",
+    "hi": "श्री गणेश"
+   }
+  }
+ ],
+ "cover": {
+  "line": "bow",
+  "at": 0.7
+ }
+}

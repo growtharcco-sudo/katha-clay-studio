@@ -1,0 +1,142 @@
+{
+ "en:hook": {
+  "err": 0.0,
+  "heard": "Why is Lord Ganesha called Ganapati?",
+  "dur": 2.64
+ },
+ "en:ganas": {
+  "err": 0.0,
+  "heard": "Lord Shiva had countless ganas, his attendants like Nandi and many others.",
+  "dur": 4.84
+ },
+ "en:friends": {
+  "err": 0.0,
+  "heard": "Mata Parvati's friends, Jaya and Vijaya, said, \"They all obey Lord Shiva. None of them is truly our own.\"",
+  "dur": 6.79
+ },
+ "en:bath": {
+  "err": 0.0,
+  "heard": "One day, as she was bathing, Lord Shiva rebuked Nandi and came inside.",
+  "dur": 4.66
+ },
+ "en:decide": {
+  "err": 0.0,
+  "heard": "So she decided, \"I must have a servant of my own.\"",
+  "dur": 3.06
+ },
+ "en:create": {
+  "err": 0.0,
+  "heard": "From the dirt of her body, she made a boy and said, \"You are my son, my very own.\"",
+  "dur": 4.88
+ },
+ "en:guard": {
+  "err": 0.0,
+  "heard": "She made him her gatekeeper and said, \"Without my permission, let no one in.\"",
+  "dur": 4.59
+ },
+ "en:stop": {
+  "err": 0.0,
+  "heard": "The boy did not know Lord Shiva and stopped even him at the door.",
+  "dur": 3.96
+ },
+ "en:son": {
+  "err": 0.0,
+  "heard": "Later Lord Shiva placed his hand on his head and said, \"This is another son of mine.\"",
+  "dur": 5.29
+ },
+ "en:chief": {
+  "err": 0.0,
+  "heard": "And he said, \"Be the chief of all my Ganas and be worshipped.\"",
+  "dur": 3.62
+ },
+ "en:bow": {
+  "err": 0.0,
+  "heard": "Then all the Ganas bowed to Lord Ganesha and adored him with offerings.",
+  "dur": 4.65
+ },
+ "en:name": {
+  "err": 0.0,
+  "heard": "Ganapati, it means the Lord of all the Ganas.",
+  "dur": 2.93
+ },
+ "en:own": {
+  "err": 0.0,
+  "heard": "The boy Mata Parvati, made as her own, became the lord of all the Ganas.",
+  "dur": 5.21
+ },
+ "en:end": {
+  "err": 0.0,
+  "heard": "Jai Shri Ganesh",
+  "dur": 1.42
+ },
+ "hi:hook": {
+  "err": 0.0,
+  "heard": "भग्वान गनेश को गन्पती क्यो कहते है",
+  "dur": 2.99
+ },
+ "hi:ganas": {
+  "err": 0.094,
+  "heard": "भग्वान शिव के अंगिनत गन ते उनके सेवक जैसे नन्दी और कई अन्या",
+  "dur": 4.93
+ },
+ "hi:friends": {
+  "err": 0.057,
+  "heard": "माता पार्व्ति की सक्या, जया और विज्या बोली, ये सब भग्वान शिव की आग्या मानते है, इन में कोई सच्मुच हमारा अपना नहीं.",
+  "dur": 8.76
+ },
+ "hi:bath": {
+  "err": 0.059,
+  "heard": "एक दिन जब वे सनान कर रही थी, भग्वान शिव नन्दी को दांटकर भीतर आगाए.",
+  "dur": 5.72
+ },
+ "hi:decide": {
+  "err": 0.036,
+  "heard": "तब उन्होने निष्चे किया मेरे भी अपना एक सेवक होना चाहीए.",
+  "dur": 4.29
+ },
+ "hi:create": {
+  "err": 0.0,
+  "heard": "उनहोंने अपने शरीर के मैल से एक बालक बनाया और कहा, तुम मेरे पुत्र हो, मेरे अपने.",
+  "dur": 6.16
+ },
+ "hi:guard": {
+  "err": 0.095,
+  "heard": "उनहो ले उने अपना द्वार पाल बनाया और कहा, मेरी आग्या के बिना किसी को भीतर मत आने देना.",
+  "dur": 7.17
+ },
+ "hi:stop": {
+  "err": 0.054,
+  "heard": "बालक भग्वान शिव को नहीं पहचानते ते और उनहो ने उने भी द्वार पर रोक दिया.",
+  "dur": 6.19
+ },
+ "hi:son": {
+  "err": 0.029,
+  "heard": "बाद में भग्वान शिवने उनके सिर्पर हात रखा और कहा यह भी मेरा पुत्र है.",
+  "dur": 5.81
+ },
+ "hi:chief": {
+  "err": 0.062,
+  "heard": "और उन्होने कहा, तुम मेरे सभी गनो के अद्यक्ष बनो और पुजनी बनो.",
+  "dur": 4.93
+ },
+ "hi:bow": {
+  "err": 0.0,
+  "heard": "तब सभी गनोने गनेश जी को प्रनाम किया और उनकी पुजा की.",
+  "dur": 4.6
+ },
+ "hi:name": {
+  "err": 0.0,
+  "heard": "गन्पती यानी गनो के स्वामी",
+  "dur": 2.23
+ },
+ "hi:own": {
+  "err": 0.0,
+  "heard": "जिस बालक्को माता पार्व्तीने अपना बनाया था वही सभी गनो के स्वामी बने.",
+  "dur": 5.85
+ },
+ "hi:end": {
+  "err": 0.0,
+  "heard": "गन्पती बप्पा मुर्या",
+  "dur": 1.75
+ }
+}

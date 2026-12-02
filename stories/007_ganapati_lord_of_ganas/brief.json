@@ -1,0 +1,863 @@
+{
+ "id": "007_ganapati_lord_of_ganas",
+ "snake": "neck",
+ "title": {
+  "en": [
+   "Why Is Lord Ganesha",
+   "CALLED GANAPATI?"
+  ],
+  "hi": [
+   "भगवान गणेश को",
+   "गणपति क्यों कहते हैं?"
+  ]
+ },
+ "pills": [
+  {
+   "line": "ganas",
+   "a": 0.1,
+   "b": 0.5,
+   "on": "shiva",
+   "text": {
+    "en": "LORD SHIVA",
+    "hi": "भगवान शिव"
+   }
+  },
+  {
+   "line": "friends",
+   "a": 0.1,
+   "b": 0.9,
+   "on": "parvati",
+   "text": {
+    "en": "MATA PARVATI",
+    "hi": "माता पार्वती"
+   }
+  },
+  {
+   "line": "son",
+   "a": 0.5,
+   "b": 1,
+   "style": "or",
+   "text": {
+    "en": "SHRI GANESHA",
+    "hi": "श्री गणेश"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "Shiva Purana, Rudra Samhita, Kumara Khanda ch. 13, The birth of Ganesha (J. L. Shastri translation, wisdomlib) [ganas: v.11 to 12; friends: v.10 to 13; bath: v.15 to 16; decide: v.17 to 19; create: v.20 to 23; guard: v.25 to 28; stop: v.31 to 34; own: v.20 to 25]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226133.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "ganas",
+    "friends",
+    "bath",
+    "decide",
+    "create",
+    "guard",
+    "stop",
+    "own"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Kumara Khanda ch. 18, Ganesha crowned as the chief of the Ganas (J. L. Shastri translation, wisdomlib) [hook, name: title and v.27, 31; son: v.17; chief: v.31; bow: v.63; own: v.27, 31]",
+   "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226138.html",
+   "fetched": "2026-12-02",
+   "supports": [
+    "hook",
+    "son",
+    "chief",
+    "bow",
+    "name",
+    "own"
+   ]
+  },
+  {
+   "title": "Shiva Purana, Rudra Samhita, Kumara Khanda ch. 18, Sanskrit colophon: Ganesha Ganadhipa padavi varnanam, the rank of lord of the ganas (vedapath)",
+   "url": "https://vedapath.app/tl/shiva-purana/rudra/kumara/18/18",
+   "fetched": "2026-12-02",
+   "supports": [
+    "name"
+   ]
+  }
+ ],
+ "cover": {
+  "line": "bow",
+  "at": 0.7
+ },
+ "post": {
+  "en": {
+   "post_at": "2026-12-02T20:30:00+05:30",
+   "instagram_caption": "Why is Lord Ganesha called Ganapati? 🙏\n\nAll the ganas obeyed Lord Shiva, so Mata Parvati's friends Jaya and Vijaya said she should have one of her own. She made a boy from her own body and called him her son. Later Lord Shiva made him the chief of all his ganas, and every gana bowed to him.\n\nTold from the Shiva Purana, Rudra Samhita, Kumara Khanda, chapters 13 and 18.\n\nWhat do you call Lord Ganesha at home?\n\n#kathaclay #ganesha #ganapati #shivapurana #bappa",
+   "youtube_title": "Why Is Lord Ganesha Called Ganapati? | Shiva Purana",
+   "youtube_description": "Lord Shiva had countless ganas, but none was Mata Parvati's own. So she made a boy from her own body. Later Lord Shiva made him the chief of all the ganas: Ganapati, lord of the ganas. Told as cute 3D clay animation, from the Shiva Purana.\n\nSources:\n• Shiva Purana, Rudra Samhita, Kumara Khanda, chapters 13 and 18 (J. L. Shastri translation)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226133.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226138.html\n\n#Ganesha #Ganapati #Shorts",
+   "youtube_tags": [
+    "Ganesha",
+    "Ganapati",
+    "Ganesh",
+    "lord of the ganas",
+    "Shiva Purana",
+    "Parvati",
+    "Hindu stories",
+    "clay animation"
+   ]
+  },
+  "hi": {
+   "post_at": "2026-12-02T20:45:00+05:30",
+   "instagram_caption": "भगवान गणेश को गणपति क्यों कहते हैं? 🙏\n\nसभी गण भगवान शिव की आज्ञा मानते थे, इसलिए माता पार्वती की सखियों जया और विजया ने कहा कि उनका भी अपना कोई हो। माता ने अपने शरीर से एक बालक बनाया और उन्हें अपना पुत्र कहा। बाद में भगवान शिव ने उन्हें अपने सभी गणों का अध्यक्ष बनाया।\n\nशिव पुराण, रुद्र संहिता, कुमार खंड, अध्याय 13 और 18 के अनुसार।\n\nआप घर में गणेश जी को किस नाम से पुकारते हैं?\n\n#kathaclayhindi #ganesha #ganpati #shivpuran #bappa",
+   "youtube_title": "भगवान गणेश को गणपति क्यों कहते हैं? | शिव पुराण",
+   "youtube_description": "भगवान शिव के अनगिनत गण थे, पर माता पार्वती का अपना कोई नहीं था। तब माता ने अपने शरीर से एक बालक बनाया। बाद में भगवान शिव ने उन्हें सभी गणों का अध्यक्ष बनाया: गणपति, यानी गणों के स्वामी। शिव पुराण की कथा, प्यारे 3D क्ले एनिमेशन में।\n\nSources:\n• शिव पुराण, रुद्र संहिता, कुमार खंड, अध्याय 13 और 18 (J. L. Shastri अनुवाद)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226133.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226138.html\n\n#गणेश #Ganpati #Shorts",
+   "youtube_tags": [
+    "गणेश",
+    "गणपति",
+    "गणपति बप्पा",
+    "शिव पुराण",
+    "पार्वती",
+    "Ganesha",
+    "Ganapati",
+    "clay animation"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "en": "Why is Lord Ganesha called Ganapati?",
+   "hi": "भगवान गणेश को गणपति क्यों कहते हैं?",
+   "cap_en": "",
+   "cap_hi": "",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 18",
+   "shot": {
+    "set": "kailash",
+    "cast": [
+     {
+      "who": "shiva",
+      "seated": true
+     },
+     {
+      "who": "ganesha",
+      "at": "front",
+      "act": [
+       {
+        "do": "hop",
+        "height": 0.05
+       },
+       {
+        "do": "head_tilt"
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "front"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "shiva"
+     ],
+     "fit_h": 0.52,
+     "push": 0.1,
+     "center_y": 0.42
+    }
+   }
+  },
+  {
+   "id": "ganas",
+   "en": "Lord Shiva had countless ganas, his attendants, like Nandi and many others.",
+   "hi": "भगवान शिव के अनगिनत गण थे, उनके सेवक, जैसे नंदी और कई अन्य।",
+   "cap_en": "*Lord Shiva* had | *countless ganas,* | his attendants, | like *Nandi* | and many others.",
+   "cap_hi": "*भगवान शिव* के | *अनगिनत गण* थे, | उनके सेवक, | जैसे *नंदी* | और कई अन्य।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "kailash",
+    "sky": [
+     "calm",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "seated": true,
+      "pose": [
+       "hold",
+       "blessH",
+       0.2,
+       0.4
+      ]
+     },
+     {
+      "who": "gana1",
+      "at": "front_left",
+      "yaw": 0.5,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     },
+     {
+      "who": "gana2",
+      "at": "front",
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     },
+     {
+      "who": "gana3",
+      "at": "front_right",
+      "yaw": -0.5,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva",
+      "gana1",
+      "gana3"
+     ],
+     "push": 0.1
+    }
+   }
+  },
+  {
+   "id": "friends",
+   "en": "Mata Parvati's friends, Jaya and Vijaya, said: they all obey Lord Shiva. None of them is truly our own.",
+   "hi": "माता पार्वती की सखियाँ, जया और विजया बोलीं, ये सब भगवान शिव की आज्ञा मानते हैं। इनमें कोई सचमुच हमारा अपना नहीं।",
+   "cap_en": "Mata Parvati's friends, | *Jaya and Vijaya,* said: | they all *obey Lord Shiva.* | None of them is | *truly our own.*",
+   "cap_hi": "माता पार्वती की सखियाँ, | *जया और विजया* बोलीं, | ये सब *भगवान शिव* की | आज्ञा मानते हैं। | इनमें कोई *सचमुच* | *हमारा अपना नहीं।*",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "cast": [
+     {
+      "who": "parvati",
+      "at": "center",
+      "mood": "calm"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "parvati"
+     ],
+     "fit_h": 0.62
+    },
+    "sky": [
+     "calm",
+     "calm"
+    ]
+   }
+  },
+  {
+   "id": "bath",
+   "en": "One day, as she was bathing, Lord Shiva rebuked Nandi, and came inside.",
+   "hi": "एक दिन जब वे स्नान कर रही थीं, भगवान शिव नंदी को डाँटकर भीतर आ गए।",
+   "cap_en": "One day, | as she was bathing, | *Lord Shiva* rebuked Nandi, | and came inside.",
+   "cap_hi": "एक दिन | जब वे स्नान कर रही थीं, | *भगवान शिव* नंदी को डाँटकर | *भीतर आ गए।*",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "sky": [
+     "calm",
+     "calm"
+    ],
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "right",
+      "to": "door",
+      "walk": [
+       0.05,
+       0.6
+      ],
+      "pose": "hold"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva"
+     ],
+     "angle": "right"
+    }
+   }
+  },
+  {
+   "id": "decide",
+   "en": "So she decided: I must have a servant of my own.",
+   "hi": "तब उन्होंने निश्चय किया, मेरा भी अपना एक सेवक होना चाहिए।",
+   "cap_en": "So she decided: | I must have | *a servant of my own.*",
+   "cap_hi": "तब उन्होंने निश्चय किया, | मेरा भी *अपना एक सेवक* | होना चाहिए।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "cast": [
+     {
+      "who": "parvati",
+      "at": "center",
+      "mood": "calm"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "parvati"
+     ],
+     "fit_h": 0.62
+    },
+    "sky": [
+     "calm",
+     "gold"
+    ]
+   }
+  },
+  {
+   "id": "create",
+   "en": "From the dirt of her body, she made a boy, and said: you are my son, my very own.",
+   "hi": "उन्होंने अपने शरीर के मैल से एक बालक बनाया, और कहा, तुम मेरे पुत्र हो, मेरे अपने।",
+   "cap_en": "From the dirt of her body, | she made *a boy,* | and said: you are *my son,* | my very own.",
+   "cap_hi": "उन्होंने अपने शरीर के मैल से | *एक बालक* बनाया, | और कहा, तुम *मेरे पुत्र* हो, | मेरे अपने।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "cast": [
+     {
+      "who": "parvati",
+      "at": "step_left",
+      "yaw": 0.45,
+      "pose": [
+       "rest",
+       "bless",
+       0.15,
+       0.35
+      ]
+     },
+     {
+      "who": "boy",
+      "at": "step_right",
+      "yaw": -0.35,
+      "act": [
+       {
+        "do": "appear",
+        "at": 0.35,
+        "dur": 0.35
+       }
+      ],
+      "eyes_closed": 0.7
+     }
+    ],
+    "fx": [
+     {
+      "kind": "sparkle",
+      "on": "boy",
+      "from": 0,
+      "to": 0.75
+     }
+    ],
+    "cam": {
+     "frame": [
+      "parvati",
+      "boy"
+     ],
+     "include_hidden": true
+    }
+   }
+  },
+  {
+   "id": "guard",
+   "en": "She made him her gatekeeper, and said: without my permission, let no one in.",
+   "hi": "उन्होंने उन्हें अपना द्वारपाल बनाया, और कहा, मेरी आज्ञा के बिना किसी को भीतर मत आने देना।",
+   "cap_en": "She made him *her gatekeeper,* | and said: | without my permission, | *let no one in.*",
+   "cap_hi": "उन्होंने उन्हें *अपना द्वारपाल* बनाया, | और कहा, | मेरी आज्ञा के बिना | *किसी को भीतर मत आने देना।*",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "cast": [
+     {
+      "who": "parvati",
+      "at": "step_left",
+      "to": "inside",
+      "walk": [
+       0.05,
+       0.5
+      ],
+      "act": [
+       {
+        "do": "exit",
+        "at": 0.5
+       }
+      ]
+     },
+     {
+      "who": "boy",
+      "at": "right",
+      "to": "door",
+      "walk": [
+       0.4,
+       0.65
+      ],
+      "mood_to": [
+       "angry",
+       0.65
+      ],
+      "act": [
+       {
+        "do": "staff",
+        "mode": "block",
+        "from": 0.65
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "kind": "doors",
+      "open": 0,
+      "close": 0.6
+     }
+    ],
+    "cam": {
+     "frame": [
+      "boy",
+      "parvati"
+     ],
+     "angle": "right"
+    }
+   }
+  },
+  {
+   "id": "stop",
+   "en": "The boy did not know Lord Shiva, and stopped even him at the door.",
+   "hi": "बालक भगवान शिव को नहीं पहचानते थे, और उन्होंने उन्हें भी द्वार पर रोक दिया।",
+   "cap_en": "The boy *did not know* | *Lord Shiva,* | and stopped even him | *at the door.*",
+   "cap_hi": "बालक *भगवान शिव* को | *नहीं पहचानते* थे, | और उन्होंने उन्हें भी | *द्वार पर* रोक दिया।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13",
+   "shot": {
+    "set": "home",
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "off_right",
+      "to": "right",
+      "walk": [
+       0,
+       0.5
+      ],
+      "pose": "hold",
+      "yaw": -1.0
+     },
+     {
+      "who": "boy",
+      "at": "door",
+      "yaw": 0.35,
+      "mood": "angry",
+      "talk": [
+       0.6,
+       0.95
+      ],
+      "act": [
+       {
+        "do": "staff",
+        "mode": "block"
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "boy",
+      "shiva"
+     ],
+     "angle": "left"
+    }
+   }
+  },
+  {
+   "id": "son",
+   "en": "Later, Lord Shiva placed his hand on his head, and said: this is another son of mine.",
+   "hi": "बाद में भगवान शिव ने उनके सिर पर हाथ रखा, और कहा, यह भी मेरा पुत्र है।",
+   "cap_en": "Later, *Lord Shiva* | placed his hand on his head, | and said: | *this is another son of mine.*",
+   "cap_hi": "बाद में *भगवान शिव* ने | उनके सिर पर हाथ रखा, | और कहा, | *यह भी मेरा पुत्र है।*",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 18",
+   "shot": {
+    "set": "home",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "ganesha",
+      "at": "center",
+      "act": [
+       {
+        "do": "head_tilt"
+       }
+      ]
+     },
+     {
+      "who": "shiva",
+      "at": "right",
+      "yaw": -0.45,
+      "pose": [
+       "hold",
+       "blessH",
+       0.05,
+       0.25
+      ]
+     },
+     {
+      "who": "parvati",
+      "at": "left",
+      "yaw": 0.4,
+      "pose": [
+       "rest",
+       "bless",
+       0.1,
+       0.3
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "shiva",
+      "parvati"
+     ]
+    }
+   }
+  },
+  {
+   "id": "chief",
+   "en": "And he said: be the chief of all my ganas, and be worshipped.",
+   "hi": "और उन्होंने कहा, तुम मेरे सभी गणों के अध्यक्ष बनो, और पूजनीय बनो।",
+   "cap_en": "And he said: | be *the chief* | *of all my ganas,* | and be worshipped.",
+   "cap_hi": "और उन्होंने कहा, | तुम मेरे *सभी गणों के* | *अध्यक्ष* बनो, | और पूजनीय बनो।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 18",
+   "shot": {
+    "set": "kailash",
+    "cast": [
+     {
+      "who": "shiva",
+      "at": "front",
+      "mood": "happy",
+      "pose": [
+       "hold",
+       "blessH",
+       0.1,
+       0.3
+      ],
+      "talk": [
+       0.1,
+       0.9
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "shiva"
+     ],
+     "fit_h": 0.62
+    }
+   }
+  },
+  {
+   "id": "bow",
+   "bells": [
+    0.05
+   ],
+   "en": "Then all the ganas bowed to Lord Ganesha, and adored him with offerings.",
+   "hi": "तब सभी गणों ने गणेश जी को प्रणाम किया, और उनकी पूजा की।",
+   "cap_en": "Then *all the ganas* | bowed to Lord Ganesha, | and *adored him* with offerings.",
+   "cap_hi": "तब *सभी गणों* ने | गणेश जी को प्रणाम किया, | और उनकी *पूजा* की।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 18",
+   "shot": {
+    "set": "home",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "ganesha",
+      "at": "center",
+      "act": [
+       {
+        "do": "lift",
+        "y": 0.4
+       }
+      ]
+     },
+     {
+      "who": "gana1",
+      "at": "front_left",
+      "yaw": "away",
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow",
+        "amount": 0.35
+       }
+      ],
+      "eyes": "closed"
+     },
+     {
+      "who": "gana2",
+      "at": "front_right",
+      "yaw": "away",
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow",
+        "amount": 0.35
+       }
+      ],
+      "eyes": "closed"
+     }
+    ],
+    "fx": [
+     {
+      "kind": "seat",
+      "at": "center"
+     },
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "gana1",
+      "gana2"
+     ],
+     "angle": "high"
+    }
+   }
+  },
+  {
+   "id": "name",
+   "bells": [
+    0.05
+   ],
+   "en": "Ganapati. It means the lord of all the ganas.",
+   "hi": "गणपति। यानी गणों के स्वामी।",
+   "cap_en": "#Ganapati | ~the lord of all the ganas",
+   "cap_hi": "#गणपति | ~यानी गणों के स्वामी",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 18",
+   "shot": {
+    "set": "home",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "ganesha",
+      "at": "center",
+      "act": [
+       {
+        "do": "hop",
+        "height": 0.04
+       }
+      ]
+     },
+     {
+      "who": "gana1",
+      "at": "left",
+      "yaw": 0.9,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     },
+     {
+      "who": "gana3",
+      "at": "right",
+      "yaw": -0.9,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "gana1",
+      "gana3"
+     ],
+     "orbit": 0.2
+    }
+   }
+  },
+  {
+   "id": "own",
+   "en": "The boy Mata Parvati made as her own, became the lord of all the ganas.",
+   "hi": "जिस बालक को माता पार्वती ने अपना बनाया था, वही सभी गणों के स्वामी बने।",
+   "cap_en": "The boy *Mata Parvati* | made as her own, | became *the lord* | *of all the ganas.*",
+   "cap_hi": "जिस बालक को *माता पार्वती* ने | अपना बनाया था, | वही *सभी गणों के* | *स्वामी* बने।",
+   "src_en": "Shiva Purana, Rudra Samhita, Kumara Khanda 13 and 18",
+   "src_hi": "शिव पुराण, रुद्र संहिता, कुमार खंड 13 और 18",
+   "shot": {
+    "set": "kailash",
+    "sky": [
+     "gold",
+     "gold"
+    ],
+    "cast": [
+     {
+      "who": "ganesha",
+      "at": "front",
+      "act": [
+       {
+        "do": "head_tilt"
+       }
+      ]
+     },
+     {
+      "who": "parvati",
+      "at": "front_left",
+      "yaw": 0.4,
+      "pose": [
+       "rest",
+       "bless",
+       0.1,
+       0.3
+      ],
+      "mood": "happy"
+     },
+     {
+      "who": "gana2",
+      "at": "front_right",
+      "yaw": -0.6,
+      "pose": "namaste",
+      "act": [
+       {
+        "do": "bow"
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "kind": "petals",
+      "at": "front"
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "parvati",
+      "gana2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "end",
+   "no_claim": true,
+   "src_plain": true,
+   "en": "Jai Shri Ganesh!",
+   "hi": "गणपति बप्पा मोरया!",
+   "cap_en": "*Jai Shri Ganesh!*",
+   "cap_hi": "*गणपति बप्पा मोरया!*",
+   "src_en": "As told in the Shiva Purana",
+   "src_hi": "शिव पुराण के अनुसार",
+   "shot": {
+    "set": "home",
+    "sky": [
+     "gold",
+     "dawn"
+    ],
+    "cast": [
+     {
+      "who": "ganesha",
+      "at": "center",
+      "act": [
+       {
+        "do": "lift",
+        "y": 0.4
+       },
+       {
+        "do": "head_tilt"
+       }
+      ]
+     },
+     {
+      "who": "shiva",
+      "at": "right",
+      "yaw": -0.3,
+      "pose": [
+       "hold",
+       "blessH",
+       0,
+       0.2
+      ]
+     },
+     {
+      "who": "parvati",
+      "at": "left",
+      "yaw": 0.3,
+      "pose": [
+       "rest",
+       "bless",
+       0,
+       0.2
+      ]
+     }
+    ],
+    "cam": {
+     "frame": [
+      "ganesha",
+      "shiva",
+      "parvati"
+     ],
+     "push": -0.15
+    },
+    "fx": [
+     {
+      "kind": "seat",
+      "at": "center"
+     },
+     {
+      "kind": "petals",
+      "at": "center"
+     }
+    ]
+   }
+  }
+ ]
+}
