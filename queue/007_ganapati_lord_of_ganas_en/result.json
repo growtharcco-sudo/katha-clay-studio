@@ -3,5 +3,5 @@
  "yt_url": "https://youtube.com/shorts/dhcNqOWCqBQ",
  "yt_privacy": "public",
  "yt_thumbnail": "not allowed yet (custom Shorts thumbnails not enabled for this channel)",
- "last_error": "2026-12-03T05:40:44.742327+00:00 Instagram API error 400: {\"error\":{\"message\":\"Unsupported post request. Object with ID '17841463705116088' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"AR6uQSDoLt_11U4ajbVtP5p\"}}"
+ "last_error": "2026-12-03T05:41:20.916311+00:00 Instagram API error 400: {\"error\":{\"message\":\"Unsupported post request. Object with ID '17841463705116088' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"AfOLXsY_U8fZ2n7rnlR4FW5\"}}"
 }
