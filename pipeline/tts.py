@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.environ.get("KC_MODELS", os.path.join(HERE, "models"))
 FIX = {
  "en": {  # espeak output -> how the name should be said
+  "bˌædʒɚɹˈæθə": "bˌʌɡiːrˈʌtə", "ɡˈændʒ!": "ɡˈʌŋɡeɪ!", "ɡˈæŋɡə": "ɡˈʌŋɡɑː",
   "ʃˈiːvəz": "ʃˈɪvəz", "ʃˈiːvə": "ʃˈɪvə", "dˈɛvᵻs": "dˈeɪvəz", "ɐsjˈʊɹɹəz": "ˈʌsʊɹəz", "æmɹˈiːɾə": "ˈʌmɹɪtə",
   "mændˈɑːɹɹə": "mˈʌndəɹə", "vˈæsuːki": "vˈɑːsʊki", "hˌælɐhˈɑːlə": "hˈɑːləhˌɑːlə", "kˈaɪlæʃ": "kaɪlˈɑːʃ",
   "mˌæhɐbhɐɹˈɑːɾə": "məhˌɑːbˈɑːɹətə", "niːlkˈænθə": "nˈiːlkˌʌntə", "bˈæɡɐvˌæɾæm": "bˈʌɡəvətˌʌm",
@@ -17,6 +18,7 @@ FIX = {
   "ɡænpˈɑːɾi bˈæpə mˈɔːɹɪə": "ɡˈʌnpəti bˈʌppɑː mˈoːɾjɑː", "dᵻfˈiːɾᵻd": "dɪfˈiːtɪd", "fjˈʊɹɹi": "fjˈʊɹi", "dɪdnˌɑːt": "dˈɪd nˈɑːt", "pˈɑːɾvəti": "pˈɑːrvəti", "bˈæk,": "bˈæk,",
   "vˈɪɡnɐhˌɑːɹɾə": "vˈɪɡnəhˌʌɾtɑː", "dˈɜːvə": "dˈuːɾvɑː", "ʃɹˈaɪ ɡˈeɪnʃeɪə nˈæmə": "ʃɾˈiː ɡəɳˈeːʃɑːjə nˈʌməhə"},
  "hi": {
+  "nˈʌdi": "nˈədiː", "ɟəʈˈaːw": "ɟəʈˈaːõ",
   "kːjˈõkɪ": "kjˈõːki", "kːjˈõ": "kjˈõː", "dˌeːʋtˈaːw": "dˌeːʋtˈaːõ", "mahˈaːbhaːɾˌat": "məhˈaːbʰaːɾət",
   "pˈʌr. ɡˈʌjaː": "pˈʌɽ ɡˈʌjaː", "nɪlkˈanʈʰ": "nˈiːlkˌʌɳʈʰ", "ʃɾˌiːmdbʰˈaːɡəʋˌət": "ʃɾˌiːməd bʰˈaːɡəʋət",
   "ˈaːtmaːj": "ˈaːtmaːẽː", "sʋˈʌjən": "sʋˈʌjəm", "mˌahaːdˈeʋ": "məhaːdˈeːʋ", " ki ": " kiː ", " ki": " kiː",

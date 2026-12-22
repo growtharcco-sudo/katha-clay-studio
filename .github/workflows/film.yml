@@ -1,0 +1,58 @@
+name: Render film (Blender)
+
+# Pushing films/<id>/RENDER renders that film on 20 machines and puts the finished videos on the `preview` branch.
+# It never posts anything: posts are queued separately, after the owner has said yes.
+on:
+  push:
+    branches: [main]
+    paths: ["films/*/RENDER"]
+concurrency: { group: film, cancel-in-progress: true }
+permissions: { contents: write }
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { id: "${{ steps.p.outputs.id }}", w: "${{ steps.p.outputs.w }}", samples: "${{ steps.p.outputs.samples }}", step: "${{ steps.p.outputs.step }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          ID=$(git diff --name-only HEAD~1 HEAD -- 'films/*/RENDER' | head -1 | cut -d/ -f2); echo "id=$ID" >> $GITHUB_OUTPUT
+          python3 -c "import json;[print(f'{k}={v}') for k,v in json.load(open('films/$ID/job.json')).items()]" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 >/dev/null
+          pip install -q bpy==5.3.1 numpy
+      - run: python film/render.py films/${{ needs.plan.outputs.id }} --part ${{ matrix.part }} --parts 20 --w ${{ needs.plan.outputs.w }} --samples ${{ needs.plan.outputs.samples }} --step ${{ needs.plan.outputs.step }} | grep -v "cycles\|Saved"
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.part }}", path: "films/${{ needs.plan.outputs.id }}/frames/*.png", retention-days: 2, compression-level: 0 }
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    env: { ID: "${{ needs.plan.outputs.id }}", STEP: "${{ needs.plan.outputs.step }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null && pip install -q playwright pillow
+      - uses: actions/download-artifact@v4
+        with: { pattern: "f-*", merge-multiple: true, path: frames }
+      - name: Join, add text and sound
+        run: |
+          ls frames | wc -l; mkdir out
+          ffmpeg -y -loglevel error -framerate $((30 / STEP)) -pattern_type glob -i 'frames/*.png' -vf "scale=1080:1920:flags=lanczos,fps=30" -c:v libx264 -crf 6 -preset veryfast -pix_fmt yuv444p base.mp4
+          for L in en hi; do python film/overlay.py films/$ID $L base.mp4 out/${ID}_$L.mp4; done
+          ls -la out
+      - name: Put the result on the preview branch
+        run: |
+          cd out && git init -q -b preview && git config user.name kathaclay-bot && git config user.email kathaclay-bot@users.noreply.github.com
+          git add . && git commit -q -m "preview $ID w=${{ needs.plan.outputs.w }}" && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} preview

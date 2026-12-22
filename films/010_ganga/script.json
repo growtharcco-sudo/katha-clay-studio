@@ -1,0 +1,103 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "en": "A whole river once fell from the sky. Only one could catch it.",
+   "hi": "एक बार, आकाश से पूरी नदी गिरी। उसे बस एक ही रोक सके।",
+   "cap_en": "A whole *river* | *fell from the sky.* | Only one could *catch it.*",
+   "cap_hi": "आकाश से *पूरी नदी* गिरी। | उसे बस *एक ही* रोक सके।",
+   "gap": 0.3
+  },
+  {
+   "id": "penance",
+   "en": "King Bhagiratha stood on one toe for a full year, praying to Lord Shiva.",
+   "hi": "राजा भगीरथ एक वर्ष तक, एक अंगूठे पर खड़े होकर शिव की आराधना करते रहे।",
+   "cap_en": "King *Bhagiratha* | stood on *one toe* | for a *full year,* | praying to *Lord Shiva.*",
+   "cap_hi": "*राजा भगीरथ* | *एक वर्ष* तक, | *एक अंगूठे* पर खड़े होकर | *शिव की आराधना* | करते रहे।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.28
+  },
+  {
+   "id": "yes",
+   "en": "Shiva was pleased. He said, I will hold Ganga on my head.",
+   "hi": "शिव प्रसन्न हुए। बोले, मैं गंगा को अपने सिर पर धारण करूँगा।",
+   "cap_en": "Shiva was *pleased.* | He said, *I will hold Ganga* | on *my head.*",
+   "cap_hi": "शिव *प्रसन्न* हुए। | बोले, *मैं गंगा को* | *अपने सिर पर* धारण करूँगा।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.35
+  },
+  {
+   "id": "fall",
+   "en": "Then Ganga came crashing down, with a force no one could bear.",
+   "hi": "तब गंगा आकाश से ऐसे वेग से गिरीं, जिसे सहना असंभव था।",
+   "cap_en": "Then *Ganga* | came *crashing down,* | with a force | *no one could bear.*",
+   "cap_hi": "तब *गंगा* आकाश से | *ऐसे वेग से* गिरीं, | जिसे सहना *असंभव* था।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.28,
+   "dark": true
+  },
+  {
+   "id": "pride",
+   "en": "She thought, I will sweep Shiva away, down to the underworld.",
+   "hi": "उन्होंने सोचा, मैं शिव को भी बहाकर पाताल ले जाऊँगी।",
+   "cap_en": "She thought, | *I will sweep Shiva away,* | down to the *underworld.*",
+   "cap_hi": "उन्होंने सोचा, | मैं *शिव को भी बहाकर* | *पाताल* ले जाऊँगी।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.35,
+   "dark": true
+  },
+  {
+   "id": "catch",
+   "en": "But Shiva caught her, the whole river, in his hair.",
+   "hi": "पर भगवान शिव ने पूरी गंगा को अपनी जटाओं में रोक लिया।",
+   "cap_en": "But *Shiva caught her,* | the *whole river,* | *in his hair.*",
+   "cap_hi": "पर भगवान शिव ने | *पूरी गंगा* को | *अपनी जटाओं में* रोक लिया।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.9
+  },
+  {
+   "id": "lost",
+   "en": "For years and years she wandered in there, and found no way out.",
+   "hi": "वे बरसों तक जटाओं में घूमती रहीं, पर बाहर का मार्ग न मिला।",
+   "cap_en": "For *years and years* | she wandered in there, | and found *no way out.*",
+   "cap_hi": "वे *बरसों तक* | जटाओं में घूमती रहीं, | पर बाहर का *मार्ग न मिला।*",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.28,
+   "dark": true
+  },
+  {
+   "id": "release",
+   "en": "Bhagiratha prayed again. And Shiva, pleased, set her free.",
+   "hi": "भगीरथ ने फिर तपस्या की। प्रसन्न होकर शिव ने गंगा को मुक्त किया।",
+   "cap_en": "Bhagiratha *prayed again.* | And Shiva, pleased, | *set her free.*",
+   "cap_hi": "भगीरथ ने *फिर तपस्या* की। | प्रसन्न होकर शिव ने | गंगा को *मुक्त किया।*",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.28
+  },
+  {
+   "id": "earth",
+   "en": "She followed the king's chariot, and flowed across the earth.",
+   "hi": "गंगा राजा के रथ के पीछे पीछे चलीं, और धरती पर बहने लगीं।",
+   "cap_en": "She followed | the *king's chariot,* | and *flowed across the earth.*",
+   "cap_hi": "गंगा राजा के *रथ के* | *पीछे पीछे* चलीं, | और *धरती पर* बहने लगीं।",
+   "src_en": "Valmiki Ramayana, Bala Kanda 43",
+   "src_hi": "वाल्मीकि रामायण, बालकाण्ड 43",
+   "gap": 0.28
+  },
+  {
+   "id": "end",
+   "en": "Har Har Gange! Har Har Mahadev!",
+   "hi": "हर हर गंगे! हर हर महादेव!",
+   "cap_en": "",
+   "cap_hi": "",
+   "gap": 0
+  }
+ ]
+}

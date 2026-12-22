@@ -1,0 +1,10 @@
+import sys,time;sys.path.insert(0,'/home/claude/katha-clay-studio/film')
+from cast import *
+s,cam=new_scene(720,1000,24);root=s.collection;t=time.time();M=base_mats();S=Shiva(root,M);K=King(root,M);print('build',time.time()-t)
+sky=Sky(root);sky.set(['#6b4a78','#f7a86a','#7f7fc0','#28386f'],key=(-4,5,6),keyp=3.2,rimp=3)
+S.pose('bless','hold');S.set_locks(0,.0);S.f.set(1)
+K.root.location=V(-2.1,-1.32,1.0);K.root.scale=(1.1,)*3;K.pose('up',leg=1);K.f.set(0)
+g=obj('g',D.meshes.new('g'),root,clay('gr','#cdbfd6'));bm=bmesh.new();bmesh.ops.create_grid(bm,x_segments=2,y_segments=2,size=30);bm.to_mesh(g.data);g.location=V(0,-1.32,0)
+look(cam,V(-.5,2.2,11),V(-.4,1.55,0),36,fstop=2.8,focus=10.4)
+sky.light(sky.fill,V(-3,3,8),V(0,1.5,0),'#cfe0ff',250)
+s.render.filepath='/tmp/cast.png';t=time.time();bpy.ops.render.render(write_still=True);print('render',time.time()-t)

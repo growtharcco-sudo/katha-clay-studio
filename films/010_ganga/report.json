@@ -1,0 +1,102 @@
+{
+ "en:hook": {
+  "err": 0.0,
+  "heard": "A whole river once fell from the sky. Only one could catch it.",
+  "dur": 3.81
+ },
+ "en:penance": {
+  "err": 0.071,
+  "heard": "King Bajjaratha stood on one toe for a full year, praying to Lord Shiva.",
+  "dur": 4.6
+ },
+ "en:yes": {
+  "err": 0.0,
+  "heard": "Shiva was pleased. He said, \"I will hold Ganga on my head.\"",
+  "dur": 3.62
+ },
+ "en:fall": {
+  "err": 0.0,
+  "heard": "Then Ganga came crashing down, with a force no one could bear.",
+  "dur": 3.77
+ },
+ "en:pride": {
+  "err": 0.0,
+  "heard": "She thought, \"I will sweep Shiva away, down to the underworld.\"",
+  "dur": 3.43
+ },
+ "en:catch": {
+  "err": 0.0,
+  "heard": "But Shiva caught her, the whole river in his hair.",
+  "dur": 2.67
+ },
+ "en:lost": {
+  "err": 0.0,
+  "heard": "For years and years, she wandered in there and found no way out.",
+  "dur": 3.77
+ },
+ "en:release": {
+  "err": 0.111,
+  "heard": "Bajjarvatha prayed again and Shiva pleased set her free.",
+  "dur": 3.64
+ },
+ "en:earth": {
+  "err": 0.0,
+  "heard": "She followed the king's chariot and flowed across the earth.",
+  "dur": 3.2
+ },
+ "en:end": {
+  "err": 0.167,
+  "heard": "Har Har Ganga Har Har Mahadev",
+  "dur": 2.42
+ },
+ "hi:hook": {
+  "err": 0.04,
+  "heard": "एक बार अकाश से पूरी नदी गरी उसे बस एक ही रोक सके.",
+  "dur": 4.45
+ },
+ "hi:penance": {
+  "err": 0.108,
+  "heard": "राजा भगीरत एक वर्ष तक एक अंगुटे पर ख़े होकर शिव की आरादना करते रहें।",
+  "dur": 6.16
+ },
+ "hi:yes": {
+  "err": 0.0,
+  "heard": "शिव प्रसन्न हुए बोले, मैं गंगा को अपने सिर पर धारन करूंगा.",
+  "dur": 4.61
+ },
+ "hi:fall": {
+  "err": 0.16,
+  "heard": "तब गंगा आकाश से आसे वेख से गिरी जिसे सहना असमबव था.",
+  "dur": 4.71
+ },
+ "hi:pride": {
+  "err": 0.045,
+  "heard": "उनहोने सोचा, मैं शिव को भी बहाकर पाताल लेजाूंगी.",
+  "dur": 3.78
+ },
+ "hi:catch": {
+  "err": 0.04,
+  "heard": "पर भग्वान शिवने पूरी गंगा को अपनी जटाव में रोक लिया.",
+  "dur": 4.34
+ },
+ "hi:lost": {
+  "err": 0.074,
+  "heard": "वे बर्सो तक जटाओ में गूमती रही, पर बाहर का मारक न मिला.",
+  "dur": 4.54
+ },
+ "hi:release": {
+  "err": 0.032,
+  "heard": "भागीरत ने फिर तपस्या की प्रसन्न होकर शिवने गंगा को मुक्त किया.",
+  "dur": 5.04
+ },
+ "hi:earth": {
+  "err": 0.077,
+  "heard": "गंगा राजा के रतके पीछे पीछे चली और दर्ती पर बहने लगी.",
+  "dur": 5.18
+ },
+ "hi:end": {
+  "err": 0.286,
+  "heard": "रर रर गंगे, रर रर महादेव.",
+  "dur": 2.13
+ }
+}
