@@ -52,7 +52,7 @@ def base_mats():
     M['eye'] = clay('eye', '#120d14', .08, 0, 0, coat=1.); M['spark'] = glow('spark', '#ffffff', 1.6); M['mouth'] = clay('mouth', '#6b2030', .4, .1, 0)
     M['blush'] = clay('blush', '#d98aa6', .6, .3, .15); M['ashline'] = clay('ashline', '#f4f1ea', .7, .2, .3, 3); M['red'] = clay('red', '#c9271f', .4, .15, .2, 2)
     M['moon'] = clay('moon', '#fff3c4', .4, .3, .15, 2, emit=2.2); M['white'] = clay('white', '#f5efe2', .6, .25, .3)
-    M['skinK'] = clay('skinK', '#c98455', .5, .25, .22, 1.2); M['saffron'] = clay('saffron', '#ef7f1a', .6, .15, .35, 1.2, sheen=.6); M['dhoti'] = clay('dhoti', '#f6ecd8', .65, .2, .4, 1.2, sheen=.5)
+    M['skinK'] = clay('skinK', '#c98455', .5, .25, .12, 1.2, prints=False); M['saffron'] = clay('saffron', '#ef7f1a', .6, .15, .35, 1.2, sheen=.6); M['dhoti'] = clay('dhoti', '#fbf1dc', .7, .2, .16, 1.6, sheen=.5, prints=False)
     M['blushK'] = clay('blushK', '#e0785f', .6, .3, .15); M['hairK'] = clay('hairK', '#1f1512', .5, .03, .6, 2, sheen=.4)
     return M
 
@@ -176,12 +176,11 @@ class King:
     def __init__(s, c, M):
         s.c = coll('king', c); c = s.c; s.root = empty('king', c); r = s.root; S = M['skinK']; s.lean = empty('klean', c, r); B = s.lean
         fuse(c, S, [('b', (0, 1.13, 0), (.30, .27, .22)), ('b', (0, .92, 0), (.26, .26, .21)), ('b', (-.21, 1.25, 0), (.13, .11, .12)), ('b', (.21, 1.25, 0), (.13, .11, .12)), ('b', (0, 1.36, 0), (.13, .16, .13))], .022, 7, B)
-        fuse(c, M['dhoti'], [('b', (0, .76, 0), (.31, .19, .25)), ('b', (0, .62, .02), (.30, .2, .25))], .025, 7, B)
-        tube(c, M['gold'], [V(math.cos(a) * .285, .86, math.sin(a) * .23) for a in np.linspace(0, TAU, 17)[:-1]], .032, closed=True, parent=B)
-        tube(c, M['dhoti'], [V(0, .8, .24), V(.02, .6, .31), V(-.01, .42, .29), V(.02, .3, .24)], .06, [1, 1.3, 1.2, .5], B)
+        s.dh = obj('dhotimesh', D.meshes.new('dhoti'), c, M['dhoti'], B); s.hem = tube(c, M['gold'], [Vector()] * 72, .019, closed=True, parent=B, name='hem', res=2)
+        tube(c, M['gold'], [V(math.cos(a) * .270, .915, math.sin(a) * .222) for a in np.linspace(0, TAU, 25)[:-1]], .036, closed=True, parent=B); ball(c, M['gold'], (0, .915, .240), (.055, .055, .03), parent=B, sub=3)
         tube(c, M['saffron'], [V(-.24, 1.34, -.12), V(-.27, 1.36, .08), V(-.1, 1.16, .24), V(.12, .98, .25), V(.29, .86, .1), V(.27, .84, -.1)], .075, [1, 1.15, 1.1, 1.1, 1.1, .9], B)
-        s.tail = tube(c, M['saffron'], [V(-.24, 1.36, -.1), V(-.3, 1.2, -.24), V(-.32, .95, -.3), V(-.36, .7, -.34)], .075, [1, 1.1, 1.05, .5], B)
-        s.legs = [tube(c, M['dhoti'], [Vector()] * 4, .125, [1.15, 1.1, .9, .72], B) for _ in (0, 1)]; s.shin = [tube(c, S, [Vector()] * 3, .07, [1, 1, .9], B) for _ in (0, 1)]
+        s.tail = tube(c, M['saffron'], [V(-.24, 1.36, -.1), V(-.3, 1.2, -.24), V(-.32, .95, -.3), V(-.36, .7, -.34)], .075, [1, 1.1, .9, .12], B)
+        s.legs = [tube(c, S, [Vector()] * 4, .10, [1.1, 1.05, .9, .8], B) for _ in (0, 1)]; s.shin = [tube(c, S, [Vector()] * 3, .07, [1, 1, .9], B) for _ in (0, 1)]
         s.feet = [fuse(c, S, [('b', (0, 0, .06), (.075, .05, .13)), ('b', (0, .03, -.02), (.065, .07, .07))], .016, 3, B, 'foot') for _ in (0, 1)]
         h = s.hg = empty('khead', c, B); hy, hr = s.H, s.R
         fuse(c, S, [('b', (0, hy, 0), hr), ('b', (0, hy - .16, .04), (.41, .32, .39)), ('b', (-.49, hy - .05, 0), (.07, .11, .06)), ('b', (.49, hy - .05, 0), (.07, .11, .06))], .024, 6, h)
@@ -198,6 +197,28 @@ class King:
 
     ARMS = {'rest': ((.42, .98, .03), (.38, .70, .14)), 'namaste': ((.34, .98, .16), (.045, 1.20, .40)), 'up': ((.60, 1.86, .06), (.055, 2.98, .06)), 'reins': ((.36, 1.0, .1), (.16, 1.02, .42)), 'joy': ((.48, 1.45, .02), (.60, 1.92, .1))}
 
+    def drape(s, leg, wind, t):
+        """A real dhoti: one cloth wrapped round the waist, falling in soft pleats to the shins; leg = 1 drapes it over the raised knee."""
+        n, m = 216, 34; th = np.linspace(0, TAU, n, endpoint=False); v = np.linspace(0, 1, m); C, Sn = np.cos(th), np.sin(th); rows = []
+        kn = np.clip(C, 0, 1) ** 1.6 * leg                                          # how much of the cloth lies on the raised knee (his left, +x)
+        hem = .235 + .012 * np.sin(th * 3 + 1) + leg * (.045 + .10 * kn) - .035 * np.exp(-((th - TAU / 4) / .30) ** 2) * (1 - leg)
+        front = np.exp(-((th - TAU / 4) / .42) ** 2)                                  # the fan of pleats in the middle
+        for q in v:
+            e = q ** .8; ax = lerp(.262, .325, e) + .03 * math.sin(q * math.pi); az = lerp(.214, .285, e) + .03 * math.sin(q * math.pi)
+            bulge = kn * .235 * math.sin(min(1, q / .62) * math.pi / 2) * (1 - .30 * max(0, (q - .62) / .38)); inn = np.clip(-C, 0, 1) * leg * .085 * e
+            pl = (.020 * np.cos(th * 34) * front * 1.25 + .011 * np.cos(th * 19 + .7 * np.sin(th * 2)) * (1 - front)) * min(1, q * 2.2) * (.55 + .65 * q)
+            sw = .035 * wind * q ** 2 * np.sin(th * 2 + t * 3.2 - q * 2)
+            R = 1 + pl / .3 + sw; X = C * (ax * R + bulge - inn) - .035 * leg * e; Z = Sn * az * R + .10 * kn * math.sin(min(1, q / .6) * math.pi / 2) + front * .022 * q; Y = .925 + (hem - .925) * q; rows.append(np.stack([X, -Z, Y], 1))
+        last = rows[-1]; cen = last.mean(0)
+        for f, dy in ((.965, .012), (.90, .06), (.70, .16)): x = cen + (last - cen) * f; x[:, 2] += dy; rows.append(x)      # turned-in edge, so the cloth has thickness
+        P = np.concatenate(rows); me = s.dh.data
+        if len(me.vertices) != len(P):
+            k = len(rows); i = np.arange(n); f = [(int(a * n + j), int(a * n + (j + 1) % n), int((a + 1) * n + (j + 1) % n), int((a + 1) * n + j)) for a in range(k - 1) for j in i]
+            me.clear_geometry(); me.from_pydata(P.tolist(), [], [x[::-1] for x in f])
+            smooth(me)
+        else: me.vertices.foreach_set('co', P.astype(np.float32).ravel()); me.update()
+        h = last[::3] * 1.0; h = cen + (h - cen) * 1.012; h[:, 2] += .012; retube(s.hem, [Vector(x) for x in h])
+
     def pose(s, a='rest', b=None, p=0., leg=0., wind=0., t=0.):
         """leg = 1: standing on one toe, the other foot folded against the knee."""
         for i, k in enumerate((-1, 1)):
@@ -208,8 +229,9 @@ class King:
         hip, kn, an = np.array((.13, .62, 0)), np.array((.15, .36, .05)), np.array((.15, .09, 0))
         for i, k in enumerate((-1, 1)):
             sg = np.array((k, 1, 1)); h_, k_, a_ = hip * sg, kn * sg, an * sg; fr = (0, 0, 0)
-            if leg and k == 1: k_ = lerp(k_, np.array((.44, .50, .16)), leg); a_ = lerp(a_, np.array((-.02, .40, .16)), leg); fr = (1.15 * leg, 0, 1.2 * leg)
+            if leg and k == 1: k_ = lerp(k_, np.array((.33, .52, .09)), leg); a_ = lerp(a_, np.array((.07, .285, .13)), leg); fr = (1.0 * leg, 0, 1.1 * leg)
             if leg and k == -1: h_, k_, a_ = [x + np.array((.10 * leg, .06 * leg, 0)) for x in (h_, k_, a_)]; fr = (1.05 * leg, 0, 0)
             retube(s.legs[i], [V(*h_), V(*(h_ + (k_ - h_) * .5)), V(*k_), V(*(k_ + (a_ - k_) * .35))]); retube(s.shin[i], [V(*(k_ + (a_ - k_) * .2)), V(*((k_ + a_) / 2)), V(*a_)])
             s.feet[i].location = V(a_[0], a_[1] - .04 - (.03 * leg if k < 0 else 0), a_[2] + (.02 * leg if k < 0 else 0)); s.feet[i].rotation_euler = (fr[0], fr[2], 0)
+        s.drape(leg, wind, t)
         w = wind; retube(s.tail, [V(-.24, 1.36, -.1), V(-.3, 1.22 + .05 * w, -.24 - .1 * w), V(-.33 - .1 * w, 1.0 + .16 * w + .05 * math.sin(t * 5), -.32 - .3 * w), V(-.38 - .2 * w, .75 + .35 * w + .1 * math.sin(t * 5 - 1), -.36 - .55 * w)])

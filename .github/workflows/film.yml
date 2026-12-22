@@ -12,7 +12,7 @@ permissions: { contents: write, actions: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { id: "${{ steps.p.outputs.id }}", w: "${{ steps.p.outputs.w }}", samples: "${{ steps.p.outputs.samples }}", step: "${{ steps.p.outputs.step }}", only: "${{ steps.p.outputs.only }}", base: "${{ steps.p.outputs.base }}" }
+    outputs: { id: "${{ steps.p.outputs.id }}", w: "${{ steps.p.outputs.w }}", samples: "${{ steps.p.outputs.samples }}", step: "${{ steps.p.outputs.step }}", only: "${{ steps.p.outputs.only }}", base: "${{ steps.p.outputs.base }}", base2: "${{ steps.p.outputs.base2 }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -48,6 +48,9 @@ jobs:
       - if: needs.plan.outputs.base != ''     # job.json: "only" = shots to render again, "base" = run id that has all other frames
         uses: actions/download-artifact@v4
         with: { pattern: "f-*", merge-multiple: true, path: frames, run-id: "${{ needs.plan.outputs.base }}", github-token: "${{ github.token }}" }
+      - if: needs.plan.outputs.base2 != ''     # a newer partial run, put on top of base
+        uses: actions/download-artifact@v4
+        with: { pattern: "f-*", merge-multiple: true, path: frames, run-id: "${{ needs.plan.outputs.base2 }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: "f-*", merge-multiple: true, path: frames }
       - name: Join, add text and sound
