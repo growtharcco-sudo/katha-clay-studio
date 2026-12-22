@@ -5,8 +5,8 @@
   "dur": 3.81
  },
  "en:penance": {
-  "err": 0.071,
-  "heard": "King Bajjaratha stood on one toe for a full year, praying to Lord Shiva.",
+  "err": 0.0,
+  "heard": "King Bhagiratha stood on one toe for a full year, praying to Lord Shiva.",
   "dur": 4.6
  },
  "en:yes": {
@@ -35,9 +35,9 @@
   "dur": 3.77
  },
  "en:release": {
-  "err": 0.111,
-  "heard": "Bajjarvatha prayed again and Shiva pleased set her free.",
-  "dur": 3.64
+  "err": 0.0,
+  "heard": "Bhagiratha prayed again. Shiva was pleased and he let her go.",
+  "dur": 3.82
  },
  "en:earth": {
   "err": 0.0,

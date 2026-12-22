@@ -43,7 +43,7 @@ def beat(a, b, bpm, pat, g, low=62):
 def ost(a, b, bpm, seq, g):
     s = 60 / bpm / 2; i = 0; q = a
     while q < b - .05: put(mus, string(semi(seq[i % len(seq)]), s * .95, .012, .06, 1800), q, g, .3 + .4 * (i % 2)); q += s; i += 1
-beat(.0, at('penance'), 100, 'D.t.d.tkD.t.d.tt', .8); ost(at('penance'), at('yes'), 112, (0, 7, 12, 7, 3, 7, 12, 7), .10); beat(at('penance'), at('yes'), 112, 'D...t...d...t.k.', .55)
+beat(.0, at('penance'), 100, 'D.t.d.tkD.t.d.tt', .8); ost(at('penance'), at('yes'), 112, (0, 7, 12, 7, 3, 7, 12, 7), .06); beat(at('penance'), at('yes'), 112, 'D...t...d...t.k.', .55)
 ost(at('fall'), cat - .12, 138, (0, 0, 12, 0, 1, 0, 13, 0), .16); beat(at('fall'), cat - .12, 138, 'D.tkd.tkDktkdktk', 1.0)
 ost(at('earth'), at('end'), 126, (0, 5, 9, 12, 9, 5, 4, 5), .13); beat(at('earth'), at('end'), 126, 'D.tkd.t.D.tkdtkt', .95)
 for q in (at('end'), at('end') + 1.15): put(mus, drum(55, 1.4), q, .75); put(mus, bell(sa * 4), q, .10)
@@ -70,6 +70,6 @@ duck = 1 - .985 * (np.clip((t - (cat - .16)) / .04, 0, 1) * (t < cat))          
 out *= duck[:, None]; out *= (np.clip(t / .02, 0, 1) * np.clip((Du - t) / 1.2, 0, 1))[:, None]; out = np.tanh(out / np.percentile(np.abs(out), 99.7) * .9) * .8
 sf.write(f'{W}/music.wav', out, SR)
 for l in ('en', 'hi'):
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{W}/voice_{l}.wav', '-i', f'{W}/music.wav', '-filter_complex', "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=0.08:ratio=3.5:attack=5:release=120:makeup=1.6,volume=1.9[v];[v]asplit=2[v1][v2];[1:a]volume=0.62[m];[m][v1]sidechaincompress=threshold=0.035:ratio=5:attack=20:release=320[md];[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", '-c:a', 'pcm_s16le', f'{W}/mix_{l}.wav'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{W}/voice_{l}.wav', '-i', f'{W}/music.wav', '-filter_complex', "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=75,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=0.08:ratio=3.5:attack=5:release=120:makeup=1.6,volume=1.9[v];[v]asplit=2[v1][v2];[1:a]volume=0.50[m];[m][v1]sidechaincompress=threshold=0.035:ratio=5:attack=20:release=320[md];[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", '-c:a', 'pcm_s16le', f'{W}/mix_{l}.wav'], check=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{W}/mix_{l}.wav', '-c:a', 'flac', f'{W}/mix_{l}.flac'], check=True)
 print('sound ok', Du)
