@@ -5,7 +5,7 @@ html,body{margin:0;background:transparent;overflow:hidden}#s{position:relative;w
 #s>*{position:absolute}.o{-webkit-text-stroke:15px rgba(18,12,38,.94);paint-order:stroke fill;filter:drop-shadow(0 9px 12px rgba(5,3,20,.45))}
 #cap{left:50px;width:980px;top:1395px;font-size:88px;line-height:1.08;transform:translateY(-50%)}#cap span{display:inline-block;margin:0 .11em;white-space:nowrap}#cap .h{color:#ffc52e}
 #ti{left:30px;width:1020px;top:215px;line-height:.98}#ti div{white-space:nowrap;display:block}#ti .l{display:inline-block}
-#cnt{left:0;width:1080px;top:205px}#cnt .n{font-size:190px;line-height:.9;font-variant-numeric:tabular-nums;color:#ffc52e}#cnt .d{font-size:62px;letter-spacing:.12em}
+#cnt{left:0;width:1080px;top:140px}#cnt .n{font-size:165px;line-height:.9;font-variant-numeric:tabular-nums;color:#ffc52e}#cnt .d{font-size:62px;letter-spacing:.12em}
 #src{left:60px;width:960px;top:1545px;font-size:32px;font-weight:800;-webkit-text-stroke:8px rgba(18,12,38,.85);paint-order:stroke fill}
 #pill{padding:9px 36px 5px;border-radius:60px;background:#fff6e6;color:#2a1b45;font-size:46px;white-space:nowrap;box-shadow:0 8px 0 rgba(30,15,60,.35)}
 #fl{inset:0;background:#f2fbff}#big{left:0;width:1080px;top:1330px;line-height:1.02}#big div{white-space:nowrap}
@@ -37,6 +37,6 @@ window.draw=t=>{
  // captions: word by word, the key words pop
  const C=TL.cap[lang],k=t<S('penance')?-1:C.findIndex(c=>t>=c.t0&&t<c.t1),cap=$('cap');if(k<0)cap.style.opacity=0;else{const c=C[k],ws=c.words.filter(w=>!w.br);if(key!==k){key=k;cap.innerHTML=ws.map(w=>`<span class="${w.hl?'h':''}">${w.w}</span>`).join(' ')}cap.style.opacity=pr(c.t1-t,0,.08);[...cap.children].forEach((e,i)=>{const p=pr(t,ws[i].t-.09,ws[i].t+.12),b=bk(p);e.style.opacity=cl(p*2.5);e.style.transform=`translateY(${(1-b)*34}px) scale(${lerp(.7,1,b)*(ws[i].hl?1.06:1)}) rotate(${(1-b)*(i%2?5:-5)}deg)`})}
  const so=t>S('penance')+.3&&t<S('end')-.2;$('src').style.opacity=so?.92*pr(t,S('penance')+.3,S('penance')+.6)*(1-pr(t,S('end')-.4,S('end')-.2)):0;
- const eb=TL.lines.end.t0;[...$('big').children].forEach((e,i)=>{const p=bk(pr(t,eb+i*(TL.lines.end.dur[lang]*.52)-.05,eb+i*(TL.lines.end.dur[lang]*.52)+.32));e.style.opacity=cl(p*2);e.style.transform=`scale(${lerp(1.7,1,p)})`});
+ const eb=TL.lines.end.t0;[...$('big').children].forEach((e,i)=>{const p=bk(pr(t,eb+i*(TL.lines.end.dur[lang]*.52)-.05,eb+i*(TL.lines.end.dur[lang]*.52)+.32));e.style.opacity=cl(p*2);e.style.transform=`scale(${lerp(1.22,1,p)})`});
 };
 </script>

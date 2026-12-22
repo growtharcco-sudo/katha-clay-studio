@@ -32,7 +32,8 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 >/dev/null
           pip install -q bpy==5.3.1 numpy
-      - run: python film/render.py films/${{ needs.plan.outputs.id }} --part ${{ matrix.part }} --parts 20 --w ${{ needs.plan.outputs.w }} --samples ${{ needs.plan.outputs.samples }} --step ${{ needs.plan.outputs.step }} | grep -v "cycles\|Saved"
+      - shell: bash
+        run: set -o pipefail; python film/render.py films/${{ needs.plan.outputs.id }} --part ${{ matrix.part }} --parts 20 --w ${{ needs.plan.outputs.w }} --samples ${{ needs.plan.outputs.samples }} --step ${{ needs.plan.outputs.step }} | grep -v "cycles\|Saved"
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.part }}", path: "films/${{ needs.plan.outputs.id }}/frames/*.png", retention-days: 2, compression-level: 0 }
   assemble:
@@ -50,7 +51,7 @@ jobs:
         run: |
           ls frames | wc -l; mkdir out
           ffmpeg -y -loglevel error -framerate $((30 / STEP)) -pattern_type glob -i 'frames/*.png' -vf "scale=1080:1920:flags=lanczos,fps=30" -c:v libx264 -crf 6 -preset veryfast -pix_fmt yuv444p base.mp4
-          for L in en hi; do python film/overlay.py films/$ID $L base.mp4 out/${ID}_$L.mp4; done
+          for L in en hi; do python film/overlay.py films/$ID $L base.mp4 out/${ID}_$L.mp4 & done; wait
           ls -la out
       - name: Put the result on the preview branch
         run: |

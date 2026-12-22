@@ -25,7 +25,7 @@ class Water:
     """Sculpted water: glossy clay strands in three blues + drops + foam."""
     def __init__(s, c, m=46):
         s.c = coll('water', c); s.m = m
-        s.M = [clay('w0', '#0650b8', .12, .15, .12, .8, emit=.10, coat=1, prints=False, sheen=0), clay('w1', '#1597e0', .12, .2, .12, .8, emit=.22, coat=1, prints=False, sheen=0), clay('w2', '#d9f5ff', .25, .3, .15, 1, emit=.40, coat=.6, prints=False, sheen=0)]
+        s.M = [clay('w0', '#0650b8', .12, .15, .12, .8, emit=.10, coat=1, prints=False, sheen=0), clay('w1', '#1597e0', .12, .2, .12, .8, emit=.22, coat=1, prints=False, sheen=0), clay('w2', '#a9e2fb', .25, .3, .15, 1, emit=.40, coat=.6, prints=False, sheen=0)]
         s.n = [16, 16, 12]; s.o = [multitube(s.c, s.M[k], s.n[k], m, .1, f'water{k}', res=3, bres=3) for k in range(3)]
         lib = coll('lib', c); show(lib, False); s.lib = lib
         d1 = obj('dropm', ico(3), lib, s.M[1]); f1 = obj('foamm', ico(3), lib, s.M[2]); s.drop = points_cloud(s.c, d1, 'drops'); s.foam = points_cloud(s.c, f1, 'foam')
@@ -71,7 +71,7 @@ class Water:
         T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; U = np.cross(T, [0, 1., .001]); U /= np.linalg.norm(U, axis=1)[:, None] + 1e-9; W = np.cross(U, T); sp = np.ones(s.m) if spread is None else np.interp(np.linspace(0, 1, s.m), np.linspace(0, 1, len(spread)), spread)
         def fn(ph, q, k):
             a = ph * TAU * 2 + q * L * 1.4 - t * speed * .7 + k; o = w * sp[None] * (.45 + .25 * k); return C[None] + (np.cos(a) * o)[..., None] * U[None] + (np.sin(a) * o * flat)[..., None] * W[None]
-        def rad(ph, q, k): return (1 + .45 * np.sin(q * L * 2.6 - t * speed * 2.2 + ph * 23)) * r * 10 * (.75 + .4 * sp[None]) * (1.1 - .15 * k)
+        def rad(ph, q, k): return (1 + .45 * np.sin(q * L * 2.6 - t * speed * 2.2 + ph * 23)) * r * 10 * (.75 + .4 * sp[None]) * (1.15 - .30 * k)
         s.strands(fn, rad); return C
 
 
@@ -217,19 +217,19 @@ class Film:
         for c in (s.S.c, s.W.c, s.kail, s.sea, s.hole): show(c, True)
         s.sky.set(s.STORM, sun=(0, .75, -.7), sunc='#8fd0ff', sunp=1.1, power=7, stars=.5, key=(1.5, 9, 3), keyc='#bfe2ff', keyp=3.4, rim=(-4, 3, -6), rimc='#ff9a5a', rimp=5.5); s.haze(40, 260)
         s.shiva_at(tilt=-.30); s.S.pose('open', 'openL', breath=.03 * math.sin(t * 2)); s.S.set_locks(t, .75, .25, .22); s.S.f.set(1, 'calm'); s.seaclouds(t)
-        head = lerp(14.5, 8.6, ez(p) ** 1.0); s.W.column(t, 56, head, r=2.6, spin=.9, speed=16, flare_top=2.2); s.W.burst(t, (0, head + .3, 0), 1.1, 700, 1.9, up=.55); s.ringclouds(t * 2.5, 47, 1.25)
+        head = lerp(13.2, 6.5, p ** 1.8); s.W.column(t, 56, head, r=2.6, spin=.9, speed=16, flare_top=2.2); s.W.burst(t, (0, head + .3, 0), 1.1, 700, 1.9, up=.55); s.ringclouds(t * 2.5, 47, 1.25)
         e = ez(p); pos = V(lerp(2.6, -1.2, e), lerp(1.0, .7, e), lerp(12.6, 9.6, e)); look(s.cam, pos, V(0, lerp(6.6, 5.2, e), 0), 64, roll=lerp(.05, -.03, e))
         s.sky.light(s.sky.fill, V(-3, 1, 9), V(0, 3, 0), '#ffb98a', 800); s.sky.light(s.sky.pt[0], V(0, head - 1.5, 1.2), V(0, 0, 0), '#6fd0ff', 900); s.face_cam(s.beam, V(0, 47, -3), 34, a=.65)
 
     def sh_penance(s, t, T, p, d):
         """One toe, one year: suns and moons race past while the king never moves."""
         for c in (s.K.c, s.kail, s.sea): show(c, True)
-        a = p * TAU * 3.0 + .5; day = .5 + .5 * math.sin(a); el = math.sin(a); az = math.cos(a); cs = [mixc(n, g, ez(day)) for n, g in zip(s.NIGHT, s.DAWN)]
+        a = .5 + p * (6.5 * math.pi - .5); day = .5 + .5 * math.sin(a); el = math.sin(a); az = math.cos(a); cs = [mixc(n, g, ez(day)) for n, g in zip(s.NIGHT, s.DAWN)]
         s.sky.set(cs, sun=(az, .15 + .5 * abs(el), -.75), sunc='#ffb35e', sunp=day, power=14, stars=1.2 * (1 - day), key=(az * 6, 2 + 5 * abs(el), 4), keyc='#ffd9a6' if el > 0 else '#8fb0ff', keyp=lerp(1.3, 4.2, day), rim=(-az * 5, 3, -5), rimc='#ff9b66', rimp=3); s.haze(30, 260)
         s.king_at(0, .02, 0, 1.35, 0); s.K.pose('up', leg=1, wind=.45 + .3 * math.sin(t * 3), t=t); s.K.f.set(0, 'calm'); s.K.lean.rotation_euler = (0, .012 * math.sin(t * 2.2), 0); s.seaclouds(t * 5)
         snow = max(0, math.sin((p - .30) * TAU * 1.1)) if .28 < p < .75 else 0; s.snowfall(t, (0, 2, 0), snow)
         if p > .72: s.petals(t, (0, 2.5, 0), ez((p - .72) * 6), (8, 8, 6), 2)
-        an = lerp(-.95, .55, ez(p)); r = lerp(9.4, 7.0, p); look(s.cam, V(math.sin(an) * r, lerp(.9, 1.7, p), math.cos(an) * r), V(0, 1.42, 0), 45, fstop=2.2, focus=r); s.sky.light(s.sky.fill, s.cam.location + V(-2, 2, 0), V(0, 2, 0), '#cfdcff', 170)
+        an = lerp(-.95, .55, ez(p)); r = lerp(11.2, 9.6, p); look(s.cam, V(math.sin(an) * r, lerp(.9, 1.7, p), math.cos(an) * r), V(0, 1.75, 0), 45, fstop=2.2, focus=r); s.sky.light(s.sky.fill, s.cam.location + V(-2, 2, 0), V(0, 2, 0), '#cfdcff', 170)
         ma = p * TAU * 1.5; mp = V(math.cos(a) * 26, 6 + 15 * el, -48); s.face_cam(s.sun, mp, 9 if el > 0 else 5, '#ffdf9e' if el > 0 else '#dfe9ff', 7 if el > 0 else 3, a=cl(abs(el) * 2))
 
     def sh_yes(s, t, T, p, d):
@@ -254,7 +254,7 @@ class Film:
         """Ganga's own eyes: diving at the tiny figure on the peak."""
         for c in (s.S.c, s.kail, s.sea, s.whoosh, s.W.c): show(c, True)
         s.sky.set(s.STORM, sun=(.2, .9, -.4), sunc='#a7dcff', sunp=1.2, power=5, key=(3, 9, 4), keyc='#e6f1ff', keyp=4.2, rim=(-5, 3, -4), rimc='#ff9250', rimp=5); s.haze(45, 260)
-        e = pr(p, 0, 1) ** 1.35; h = lerp(56, 8.9, e); s.shiva_at(tilt=-.95); s.S.pose('open', 'openL'); s.S.set_locks(t, .55 + .2 * p, -.4, .35); s.S.f.set(1, 'calm'); s.seaclouds(t * 2)
+        e = pr(p, 0, 1) ** 1.35; h = 56 * (8.9 / 56) ** (p ** 1.15); s.shiva_at(tilt=-.95); s.S.pose('open', 'openL'); s.S.set_locks(t, .55 + .2 * p, -.4, .35); s.S.f.set(1, 'calm'); s.seaclouds(t * 2)
         for o, a, r, u in s.wh: y = h + 4 - ((u * 60 - T * 34) % 60); o.location = V(math.cos(a) * (r + 3.5), y, math.sin(a) * (r + 3.5))
         sp = lerp(.7, -.25, ez(p)); look(s.cam, V(.6 * math.sin(t * 3) * (1 - e), h, lerp(6.5, 5.2, e)), V(0, lerp(0, 4.2, e), lerp(0, .2, e)), lerp(66, 58, e), roll=sp)
         # streaks of water racing down at the edge of the view
@@ -303,7 +303,7 @@ class Film:
         s.king_at(-1.85, .0, 2.7, 1.05, 1.9); s.K.pose('namaste', wind=.5, t=t); s.K.lean.rotation_euler = (.12 + .08 * math.sin(t * 2), 0, 0); s.K.f.set(1, 'joy')
         g = ez(pr(p, .42, .80))
         if g > .01: pts = s.stream(t, g); s.W.path(t, pts, w=.15, r=.042, speed=7, spread=[.7, .9, 1.1, 1.5]); s.W.foam.hide_render = False; s.W.burst(t, pts[-1], .32, 260, .5)
-        if tail >= .995: s.W.hide()
+        else: s.W.hide()
         an = lerp(.30, -.12, ez(p)); r = lerp(10.6, 9.6, ez(p)); look(s.cam, V(math.sin(an) * r - .55, lerp(2.4, 3.1, ez(p)), math.cos(an) * r), V(-.55, 2.0, .4), 50, fstop=4, focus=r - .5); s.sky.light(s.sky.fill, V(-5, 4, 8), V(-.5, 3, 0), '#dbe6ff', 420); s.petals(t, (-.5, 4, 1), g, (9, 9, 7)); s.face_cam(s.halo, V(0, 4.0, -1.6), 3.2, '#ffdc92', 2.2, a=.8)
 
     def sh_earth(s, t, T, p, d):
@@ -314,7 +314,7 @@ class Film:
         front = z - 3.6; pts = []
         for i in range(40): zz = front - i * 1.25; crest = 2.3 * math.exp(-((i - 1.4) / 2.0) ** 2); pts.append((s.px(zz), -.10 + crest + .12 * math.sin(zz * .8 - t * 5), zz))
         s.W.path(t, pts[::-1], w=1.9, r=.27, speed=11, spread=[1.1] * 8 + [1.15, .9], flat=.30); s.W.foam.hide_render = False; f = pts[0]; s.W.burst(t * 1.2, (f[0], 1.5, f[2] - .4), .55, 520, 1.25, up=.9)
-        r = lerp(8.0, 10.5, ez(p)); an = lerp(.62, -.42, ez(p)); fx, fz = s.px(z + 1), z + 1; look(s.cam, V(fx + math.sin(an) * r, lerp(.9, 4.2, ez(p)), fz + math.cos(an) * r), V(fx, lerp(.9, .2, p), fz - 1.0), 52, fstop=5.6, focus=r - 1, roll=.03 * math.sin(t * 2)); s.sky.light(s.sky.fill, s.cam.location + V(-3, 3, 0), V(fx, 1.5, fz), '#dfeaff', 380)
+        r = lerp(8.0, 10.5, ez(p)); an = lerp(.26, -.42, ez(p)); fx, fz = s.px(z + 1), z + 1; look(s.cam, V(fx + math.sin(an) * r, lerp(.9, 4.2, ez(p)), fz + math.cos(an) * r), V(fx, lerp(.9, .2, p), fz - 1.0), 52, fstop=5.6, focus=r - 1, roll=.03 * math.sin(t * 2)); s.sky.light(s.sky.fill, s.cam.location + V(-3, 3, 0), V(fx, 1.5, fz), '#dfeaff', 380)
         s.petals(t, (fx, 3, fz), 1, (10, 8, 9), 2)
 
     def sh_end(s, t, T, p, d):
