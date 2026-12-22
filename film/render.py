@@ -1,8 +1,10 @@
 """python film/render.py work/<id> --part 3 --parts 20 [--w 1080 --samples 40]  -> work/<id>/frames/%05d.png (3D only, no text)"""
 import argparse, os, sys, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('--part', type=int, default=0); a.add_argument('--parts', type=int, default=1); a.add_argument('--w', type=int, default=1080); a.add_argument('--samples', type=int, default=40); a.add_argument('--step', type=int, default=1); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('--part', type=int, default=0); a.add_argument('--parts', type=int, default=1); a.add_argument('--w', type=int, default=1080); a.add_argument('--samples', type=int, default=40); a.add_argument('--step', type=int, default=1); a.add_argument('--only', default=''); a = a.parse_args()
 from ganga import *
-F = Film(a.work, a.w, a.w * 16 // 9, a.samples); n = round(F.dur * 30); os.makedirs(f'{a.work}/frames', exist_ok=True); t0 = time.time(); fs = list(range(0, n, a.step))[a.part::a.parts]   # interleaved: every machine gets an equal mix of shots
+F = Film(a.work, a.w, a.w * 16 // 9, a.samples); n = round(F.dur * 30); os.makedirs(f'{a.work}/frames', exist_ok=True); t0 = time.time(); fs = list(range(0, n, a.step))
+if a.only: fs = [f for f in fs if [i for i in F.ids if f / 30 >= F.L[i]['s0']][-1] in a.only.split(',')]      # only some shots
+fs = fs[a.part::a.parts]   # interleaved: every machine gets an equal mix of shots
 for i, f in enumerate(fs):
     o = f'{a.work}/frames/{f:05d}.png'
     if os.path.exists(o): continue

@@ -7,12 +7,12 @@ on:
     branches: [main]
     paths: ["films/*/RENDER"]
 concurrency: { group: film, cancel-in-progress: true }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { id: "${{ steps.p.outputs.id }}", w: "${{ steps.p.outputs.w }}", samples: "${{ steps.p.outputs.samples }}", step: "${{ steps.p.outputs.step }}" }
+    outputs: { id: "${{ steps.p.outputs.id }}", w: "${{ steps.p.outputs.w }}", samples: "${{ steps.p.outputs.samples }}", step: "${{ steps.p.outputs.step }}", only: "${{ steps.p.outputs.only }}", base: "${{ steps.p.outputs.base }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -33,7 +33,7 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 >/dev/null
           pip install -q bpy==5.3.1 numpy
       - shell: bash
-        run: set -o pipefail; python film/render.py films/${{ needs.plan.outputs.id }} --part ${{ matrix.part }} --parts 20 --w ${{ needs.plan.outputs.w }} --samples ${{ needs.plan.outputs.samples }} --step ${{ needs.plan.outputs.step }} | grep -v "cycles\|Saved"
+        run: set -o pipefail; python film/render.py films/${{ needs.plan.outputs.id }} --part ${{ matrix.part }} --parts 20 --w ${{ needs.plan.outputs.w }} --samples ${{ needs.plan.outputs.samples }} --step ${{ needs.plan.outputs.step }} --only "${{ needs.plan.outputs.only }}" | grep -v "cycles\|Saved"
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.part }}", path: "films/${{ needs.plan.outputs.id }}/frames/*.png", retention-days: 2, compression-level: 0 }
   assemble:
@@ -45,6 +45,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null && pip install -q playwright pillow
+      - if: needs.plan.outputs.base != ''     # job.json: "only" = shots to render again, "base" = run id that has all other frames
+        uses: actions/download-artifact@v4
+        with: { pattern: "f-*", merge-multiple: true, path: frames, run-id: "${{ needs.plan.outputs.base }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: "f-*", merge-multiple: true, path: frames }
       - name: Join, add text and sound

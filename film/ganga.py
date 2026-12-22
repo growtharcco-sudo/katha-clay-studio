@@ -50,8 +50,8 @@ class Water:
             rr = r * (.55 + .22 * k + .22 * np.sin(y * .45 + t * speed * .45 + ph * 19) + .12 * np.sin(y * 1.1 + t * speed * 1.1 + ph * 41)); rr = rr * (1 + flare_top * np.clip((y - (top - 14)) / 14, 0, 1) ** 2) * (1 - taper * qc)
             X, Y, Z = np.cos(a) * rr + x, y + 0 * a, np.sin(a) * rr + z
             if wrap:
-                tn, r0, r1, dy = wrap; w = np.clip((q - .62) / .38, 0, 1); a2 = a + w * tn * TAU; r_ = (r0 * np.sin(np.clip(w * 1.35, 0, 1) * np.pi / 2) * (1 - w) + r1 * w) * (.8 + .4 * ((ph * 7.3) % 1))
-                w_ = np.clip(w * 5, 0, 1); X = X * (1 - w_) + (np.cos(a2) * r_ + x) * w_; Z = Z * (1 - w_) + (np.sin(a2) * r_ + z) * w_; Y = Y * (1 - w_) + (bot + .12 + r_ * dy * (.75 + .5 * ((ph * 5.1) % 1)) + .07 * np.sin(w * 20 + t * 6 + ph * 9)) * w_
+                tn, r0, r1, dy = wrap; w = np.clip((q - .62) / .38, 0, 1); a2 = a + w * tn * TAU; r_ = (r0 * np.sin(np.clip(w * 1.35, 0, 1) * np.pi / 2) * (1 - w) + r1 * w) * (.45 + .85 * ((ph * 7.3 + k * .29) % 1))
+                w_ = np.clip(w * 5, 0, 1); X = X * (1 - w_) + (np.cos(a2) * r_ + x) * w_; Z = Z * (1 - w_) + (np.sin(a2) * r_ + z) * w_; Y = Y * (1 - w_) + (bot + .10 + r_ * (.10 + .55 * ((ph * 5.1 + k * .37) % 1)) + r_ * dy * .42 * np.sin(a2 * 1.0 + ph * 37 + k) + .07 * np.sin(w * 20 + t * 6 + ph * 9)) * w_
             return np.stack([X, Y, Z], -1)
         def rad(ph, q, k):
             y = top + (bot - top) * q; b = 1.7 + .9 * np.sin(y * .8 + t * speed * .8 + ph * 31) + .5 * np.sin(y * 2.1 + t * speed * 2 + ph * 12); return np.clip(b * (1.25 - .22 * k), .3, 9) * r * .95 * thick * np.minimum(1, (1 - q) * 14 + .15) * np.minimum(1, q * 9 + .12)
@@ -70,8 +70,8 @@ class Water:
         for _ in range(2): C[1:-1] = (C[:-2] + 2 * C[1:-1] + C[2:]) / 4
         T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; U = np.cross(T, [0, 1., .001]); U /= np.linalg.norm(U, axis=1)[:, None] + 1e-9; W = np.cross(U, T); sp = np.ones(s.m) if spread is None else np.interp(np.linspace(0, 1, s.m), np.linspace(0, 1, len(spread)), spread)
         def fn(ph, q, k):
-            a = ph * TAU * 2 + q * L * 1.4 - t * speed * .7 + k; o = w * sp[None] * (.45 + .25 * k); return C[None] + (np.cos(a) * o)[..., None] * U[None] + (np.sin(a) * o * flat)[..., None] * W[None]
-        def rad(ph, q, k): return (1 + .45 * np.sin(q * L * 2.6 - t * speed * 2.2 + ph * 23)) * r * 10 * (.75 + .4 * sp[None]) * (1.15 - .30 * k)
+            a = ph * TAU * 2 + k * 1.9 + .9 * np.sin(q * L * .55 - t * speed * .22 + ph * 17) + .5 * np.sin(q * L * 1.3 - t * speed * .5 + ph * 41 + k); o = w * sp[None] * (.30 + .75 * ((ph * 7.3 + k * .31) % 1)) * (1 + .28 * np.sin(q * L * 1.1 - t * speed * .45 + ph * 29)); return C[None] + (np.cos(a) * o)[..., None] * U[None] + (np.sin(a) * o * flat)[..., None] * W[None]
+        def rad(ph, q, k): return (1 + .30 * np.sin(q * L * 1.9 - t * speed * .8 + ph * 23) + .22 * np.sin(q * L * 4.3 - t * speed * 1.6 + ph * 51)) * r * 10 * (.75 + .4 * sp[None]) * (1.30, 1.0, .50)[k] * (.7 + .6 * ((ph * 11.3) % 1)) * np.minimum(1, (1 - q) * 9 + .1)
         s.strands(fn, rad); return C
 
 
@@ -135,7 +135,7 @@ class Film:
         show(tmp, False); tkm = fuse(tmp, tk, [('c', (0, .55, 0), .20, .11, 1.3, 1)], .04, 2).data; R = random.Random(12)
         for i in range(260):
             z = R.uniform(-88, 26); sd = R.choice((-1, 1)); x = s.px(z) + sd * (3.9 + 26 * R.random() ** 1.6); y = float(f(np.array([x]), np.array([z]))[0]); sc = R.uniform(.7, 1.5); k = R.choices((0, 1, 2), (5, 3, 2))[0]
-            for m in (meshes[k], tkm): o = obj(f'tr{i}', m, c); o.location = V(x, y - .05, z); o.scale = (sc,) * 3; o.rotation_euler = (0, 0, i)
+            for m in (meshes[k], tkm): o = obj(f'tr{i}', m, c); s.__dict__.setdefault('trees', []).append((o, np.array((x, z)), sc)); o.location = V(x, y - .05, z); o.scale = (sc,) * 3; o.rotation_euler = (0, 0, i)
         # chariot (origin on the ground between the wheels, facing +z)
         ch = s.char = empty('chariot', c); G = M['gold']; red = clay('chred', '#b3262a', .45, .1, .25, 1.2, coat=.3); wood = clay('wood', '#8a5230', .6, .05, .4, 1.5)
         fuse(c, red, [('b', (0, .72, 0), (.72, .12, .66)), ('b', (0, 1.0, .56), (.68, .36, .10)), ('b', (-.66, .92, .05), (.09, .28, .5)), ('b', (.66, .92, .05), (.09, .28, .5))], .035, 3, ch)
@@ -258,9 +258,9 @@ class Film:
         for o, a, r, u in s.wh: y = h + 4 - ((u * 60 - T * 34) % 60); o.location = V(math.cos(a) * (r + 3.5), y, math.sin(a) * (r + 3.5))
         sp = lerp(.7, -.25, ez(p)); look(s.cam, V(.6 * math.sin(t * 3) * (1 - e), h, lerp(6.5, 5.2, e)), V(0, lerp(0, 4.2, e), lerp(0, .2, e)), lerp(66, 58, e), roll=sp)
         # streaks of water racing down at the edge of the view
-        def fn(ph, q, k): a = ph * TAU + .8 * sp + .25 * np.sin(q * 4 + t * 5 + ph * 9) + k * .3; rr = 2.9 + .35 * k + 1.1 * ((ph * 7.7) % 1) + .25 * np.sin(q * 11 - t * 14 + ph * 17); return np.stack([np.cos(a) * rr, h + 2.0 - q * lerp(20, 9, e) * (.6 + .5 * ((ph * 5.3) % 1)) + 0 * a, lerp(6.5, 5.2, e) * (1 - q * .35) + np.sin(a) * rr], -1)
+        def fn(ph, q, k): a = ph * TAU + .8 * sp + .25 * np.sin(q * 4 + t * 5 + ph * 9) + k * .3; rr = 2.9 + .35 * k + 1.1 * ((ph * 7.7) % 1) + .25 * np.sin(q * 11 - t * 14 + ph * 17); return np.stack([np.cos(a) * rr, h + 2.0 - q * lerp(20, 3.2, e) * (.6 + .5 * ((ph * 5.3) % 1)) + 0 * a, lerp(6.5, 5.2, e) * (1 - q * .35) + np.sin(a) * rr], -1)
         s.W.hide(False, False, True); s.W.strands(fn, lambda ph, q, k: (.8 + .45 * np.sin(q * 22 - t * 26 + ph * 40)) * .85 * np.minimum(1, (1 - q) * 3))
-        u = s.W.u[:500]; a = u[:, 0] * TAU; rr = 1.6 + 3.4 * u[:, 1]; y = h + 2 - ((u[:, 2] * 24 - T * 9) % 24); zc = lerp(6.5, 5.2, e); sz = .03 + .07 * u[:, 3] ** 3; set_points(s.W.drop, np.stack([np.cos(a) * rr, y, zc * .8 + np.sin(a) * rr], 1), np.stack([sz, sz, sz * 4], 1), np.tile([0, 1., 0], (500, 1))); s.sky.light(s.sky.fill, V(0, h + 2, 6), V(0, 3, 0), '#cfe6ff', lerp(200, 700, e))
+        u = s.W.u[:500]; a = u[:, 0] * TAU; rr = lerp(1.6, 2.6, e) + 3.4 * u[:, 1]; y = h + 2 - ((u[:, 2] * 24 - T * 9) % 24) * lerp(1, .24, e); zc = lerp(6.5, 5.2, e); sz = .03 + .07 * u[:, 3] ** 3; set_points(s.W.drop, np.stack([np.cos(a) * rr, y, zc * .8 + np.sin(a) * rr], 1), np.stack([sz, sz, sz * 4], 1), np.tile([0, 1., 0], (500, 1))); s.sky.light(s.sky.fill, V(0, h + 2, 6), V(0, 3, 0), '#cfe6ff', lerp(200, 700, e))
 
     def sh_catch(s, t, T, p, d):
         """Impact, the whole river winds into his hair, and he only smiles."""
@@ -287,7 +287,7 @@ class Film:
         for i in range(30): z = zc + 5 - i / 29 * (zc + 5 - hz); cx, cy = s.ctr(z); a = z * .42 + .4 * math.sin(t); rr = 1.55 + .3 * math.sin(z * .5 + t); pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr, z))
         s.W.path(t, pts, w=.42, r=.085, speed=9, spread=[1, 1, 1, 1.1, 1.5, .5]); s.W.foam.hide_render = False; hx = pts[-1]; s.W.burst(t * 1.3, hx, .42, 420, .62, up=1.)
         cx, cy = s.ctr(zc); tx, ty = s.ctr(zc - 9); look(s.cam, V(cx + .35 * math.sin(t * 1.3), cy + .3 * math.cos(t * 1.1), zc), V(tx, ty, zc - 9), 74, roll=lerp(-.5, .75, p))
-        s.sky.light(s.sky.pt[0], V(hx[0], hx[1], hx[2] + .8), V(0, 0, 0), '#4fc4ff', 950); m = pts[14]; s.sky.light(s.sky.pt[1], V(*m), V(0, 0, 0), '#3aa0ff', 420); s.sky.light(s.sky.fill, V(cx, cy + 1, zc + 2), V(tx, ty, zc - 9), '#ff9a52', 130); s.sky.fill.data.size = 2
+        s.sky.light(s.sky.pt[0], V(hx[0], hx[1], hx[2] + .8), V(0, 0, 0), '#4fc4ff', 1700); m = pts[14]; s.sky.light(s.sky.pt[1], V(*m), V(0, 0, 0), '#3aa0ff', 700); s.sky.light(s.sky.fill, V(cx, cy + 1, zc + 2), V(tx, ty, zc - 9), '#ff9a52', 260); s.sky.fill.data.size = 2
 
     def stream(s, t, g=1.):
         """The slender Ganga of every temple picture: an arc from the topknot."""
@@ -315,6 +315,8 @@ class Film:
         for i in range(40): zz = front - i * 1.25; crest = 2.3 * math.exp(-((i - 1.4) / 2.0) ** 2); pts.append((s.px(zz), -.10 + crest + .12 * math.sin(zz * .8 - t * 5), zz))
         s.W.path(t, pts[::-1], w=1.9, r=.27, speed=11, spread=[1.1] * 8 + [1.15, .9], flat=.30); s.W.foam.hide_render = False; f = pts[0]; s.W.burst(t * 1.2, (f[0], 1.5, f[2] - .4), .55, 520, 1.25, up=.9)
         r = lerp(8.0, 10.5, ez(p)); an = lerp(.26, -.42, ez(p)); fx, fz = s.px(z + 1), z + 1; look(s.cam, V(fx + math.sin(an) * r, lerp(.9, 4.2, ez(p)), fz + math.cos(an) * r), V(fx, lerp(.9, .2, p), fz - 1.0), 52, fstop=5.6, focus=r - 1, roll=.03 * math.sin(t * 2)); s.sky.light(s.sky.fill, s.cam.location + V(-3, 3, 0), V(fx, 1.5, fz), '#dfeaff', 380)
+        ca = np.array((s.cam.location.x, -s.cam.location.y)); ve = np.array((x, z - 2)) - ca
+        for o, xz, sc in s.trees: h = cl(float((xz - ca) @ ve / (ve @ ve))); o.hide_render = bool(np.linalg.norm(ca + ve * h - xz) < 1.4 + 1.3 * sc or np.linalg.norm(ca - xz) < 5.0)
         s.petals(t, (fx, 3, fz), 1, (10, 8, 9), 2)
 
     def sh_end(s, t, T, p, d):
