@@ -52,7 +52,7 @@ jobs:
           ls frames | wc -l; mkdir out
           ffmpeg -y -loglevel error -framerate $((30 / STEP)) -pattern_type glob -i 'frames/*.png' -vf "scale=1080:1920:flags=lanczos,fps=30" -c:v libx264 -crf 6 -preset veryfast -pix_fmt yuv444p base.mp4
           for L in en hi; do python film/overlay.py films/$ID $L base.mp4 out/${ID}_$L.mp4 & done; wait
-          ffmpeg -y -loglevel error -i base.mp4 -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p -fs 94M out/${ID}_clean.mp4
+          ffmpeg -y -loglevel error -i base.mp4 -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p clean.mp4 && split -b 90M clean.mp4 out/${ID}_clean.mp4.part_
           ls -la out
       - name: Put the result on the preview branch
         run: |
