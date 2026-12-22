@@ -12,6 +12,9 @@ Daily work: follow ROUTINE.md. The scene kinds and brief format are documented a
 - Never post directly. GitHub Actions posts at post_at, public, with the AI label (Instagram) and
   containsSyntheticMedia (YouTube). Tokens live only in GitHub Secrets: never in files, chat or logs.
 - Keep messages to Samrit short and simple, one recommendation, no jargon.
+- Storage rule (Samrit): once a Reel is live on both Instagram and YouTube, its video and cover are deleted from our storage
+  (media branch and local copies). The post workflow does this itself; every run also starts with `python poster/media_branch.py clean`.
+  Never delete anything from Instagram or YouTube, never delete a queued Reel, and keep briefs, specs and posted/ links.
 
 ## New characters
 A story that needs someone not in approved.json (Kartikeya, Vishnu, Ganga, Hanuman...) waits. Build the
