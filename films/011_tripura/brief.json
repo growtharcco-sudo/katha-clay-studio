@@ -1,0 +1,146 @@
+{
+ "id": "011_tripura",
+ "script": {
+  "lines": [
+   {
+    "id": "hook",
+    "en": "Three moving cities. And only one arrow could destroy them.",
+    "hi": "तीन घूमते हुए नगर। और उन्हें मिटा सकता था, केवल एक बाण।",
+    "cap_en": "*Three* moving *cities.* | And only *one arrow* | could destroy them.",
+    "cap_hi": "*तीन* घूमते हुए *नगर।* | और उन्हें मिटा सकता था, | केवल *एक बाण।*",
+    "gap": 0.25
+   },
+   {
+    "id": "cities",
+    "en": "One of gold, one of silver, one of iron. In heaven, in the sky, and on earth.",
+    "hi": "एक सोने का, एक चाँदी का, एक लोहे का। स्वर्ग में, आकाश में, और धरती पर।",
+    "cap_en": "One of *gold,* | one of *silver,* | one of *iron.* | In *heaven,* in the *sky,* | and on *earth.*",
+    "cap_hi": "एक *सोने का,* | एक *चाँदी का,* | एक *लोहे का।* | *स्वर्ग* में, *आकाश* में, | और *धरती* पर।",
+    "gap": 0.25,
+    "src_en": "Shiva Purana, Yuddha Khanda 1",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 1"
+   },
+   {
+    "id": "join",
+    "en": "They joined into one, only once in a thousand years.",
+    "hi": "वे हज़ार वर्षों में, केवल एक बार जुड़ते थे।",
+    "cap_en": "They *joined into one,* | only *once* | in a *thousand years.*",
+    "cap_hi": "वे *हज़ार वर्षों* में, | केवल *एक बार* जुड़ते थे।",
+    "gap": 0.35,
+    "src_en": "Shiva Purana, Yuddha Khanda 1",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 1"
+   },
+   {
+    "id": "chariot",
+    "en": "So a chariot was built for Lord Shiva. The sun and the moon were its wheels.",
+    "hi": "तब भगवान शिव के लिए एक रथ बना। सूर्य और चंद्रमा उसके पहिए बने।",
+    "cap_en": "So a *chariot* was built | for *Lord Shiva.* | The *sun* and the *moon* | were its *wheels.*",
+    "cap_hi": "तब भगवान शिव के लिए | एक *रथ* बना। | *सूर्य और चंद्रमा* | उसके *पहिए* बने।",
+    "gap": 0.25,
+    "src_en": "Shiva Purana, Yuddha Khanda 8",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 8"
+   },
+   {
+    "id": "bow",
+    "en": "The king of mountains became his bow. Lord Vishnu became his arrow.",
+    "hi": "पर्वतराज उनका धनुष बने, और भगवान विष्णु उनका बाण।",
+    "cap_en": "The *king of mountains* | became his *bow.* | *Lord Vishnu* | became his *arrow.*",
+    "cap_hi": "*पर्वतराज* | उनका *धनुष* बने, | और *भगवान विष्णु* | उनका *बाण।*",
+    "gap": 0.3,
+    "src_en": "Shiva Purana, Yuddha Khanda 8",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 8"
+   },
+   {
+    "id": "wait",
+    "en": "Shiva took aim. But the cities would not come into line.",
+    "hi": "शिव ने निशाना साधा। पर तीनों नगर सामने नहीं आए।",
+    "cap_en": "Shiva *took aim.* | But the cities | *would not* come into line.",
+    "cap_hi": "शिव ने *निशाना* साधा। | पर तीनों नगर | *सामने नहीं आए।*",
+    "gap": 0.4,
+    "src_en": "Shiva Purana, Yuddha Khanda 10",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 10",
+    "dark": true
+   },
+   {
+    "id": "voice",
+    "en": "Then a voice spoke from the sky. First, worship Ganesha.",
+    "hi": "तभी आकाशवाणी हुई। पहले गणेश की पूजा कीजिए।",
+    "cap_en": "Then *a voice* spoke | from the sky. | *First, worship Ganesha.*",
+    "cap_hi": "तभी *आकाशवाणी* हुई। | *पहले गणेश की* | *पूजा कीजिए।*",
+    "gap": 0.35,
+    "src_en": "Shiva Purana, Yuddha Khanda 10",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 10"
+   },
+   {
+    "id": "worship",
+    "en": "So Shiva worshipped Ganesha. And the three cities became one.",
+    "hi": "शिव ने गणेश का पूजन किया। और तीनों नगर एक हो गए।",
+    "cap_en": "So Shiva | *worshipped Ganesha.* | And the *three cities* | *became one.*",
+    "cap_hi": "शिव ने *गणेश का* | *पूजन* किया। | और *तीनों नगर* | *एक हो गए।*",
+    "gap": 0.35,
+    "src_en": "Shiva Purana, Yuddha Khanda 10",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 10"
+   },
+   {
+    "id": "shot",
+    "en": "One arrow, bright as countless suns. And the cities turned to ash.",
+    "hi": "एक बाण, अनगिनत सूर्यों जैसा तेजस्वी। और तीनों नगर भस्म हो गए।",
+    "cap_en": "*One arrow,* | bright as | *countless suns.* | And the cities | *turned to ash.*",
+    "cap_hi": "*एक बाण,* | *अनगिनत सूर्यों* | जैसा तेजस्वी। | और तीनों नगर | *भस्म* हो गए।",
+    "gap": 0.8,
+    "src_en": "Shiva Purana, Yuddha Khanda 10",
+    "src_hi": "शिव पुराण, युद्ध खण्ड 10",
+    "dark": true
+   },
+   {
+    "id": "end",
+    "en": "Even Shiva began with Ganesha. Har Har Mahadev!",
+    "hi": "स्वयं शिव ने भी, पहले गणेश को पूजा। हर हर महादेव!",
+    "cap_en": "",
+    "cap_hi": "",
+    "gap": 0
+   }
+  ]
+ },
+ "sources": [
+  "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226142.html",
+  "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226149.html",
+  "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226151.html"
+ ],
+ "post_en": {
+  "lang": "en",
+  "story": "011_tripura",
+  "post_at": "2026-12-24T20:30:00+05:30",
+  "instagram_caption": "Three moving cities, and only one arrow could end them. But first, Lord Shiva had to do one thing. 🏹🙏\n\nOne city was gold, one silver, one iron, and they joined into one only once in a thousand years. Lord Shiva rode a chariot with the sun and the moon as its wheels, and Lord Vishnu himself became his arrow. Still the cities would not come into line, until Shiva worshipped Lord Ganesha.\n\nTold from the Shiva Purana, Rudra Samhita, Yuddha Khanda, chapters 1, 8 and 10.\n\nDo you remember Lord Ganesha before you begin something new?\n\n#kathaclay #shiva #ganesha #shivapurana #mahadev",
+  "youtube_title": "Why Even Lord Shiva Worshipped Lord Ganesha First | Shiva Purana",
+  "youtube_description": "Three moving cities could be destroyed by only one arrow, and they would not come into line until Lord Shiva worshipped Lord Ganesha. The story of Tripurari, told as cute 3D clay animation.\n\nSources:\n• Shiva Purana, Rudra Samhita, Yuddha Khanda, chapters 1, 8 and 10 (J. L. Shastri translation)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226142.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226149.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226151.html\n\n#Shiva #Ganesha #Shorts",
+  "youtube_tags": [
+   "Shiva",
+   "Ganesha",
+   "Tripurari",
+   "Tripura",
+   "Shiva Purana",
+   "Mahadev",
+   "Hindu stories",
+   "clay animation"
+  ]
+ },
+ "post_hi": {
+  "lang": "hi",
+  "story": "011_tripura",
+  "post_at": "2026-12-24T20:45:00+05:30",
+  "instagram_caption": "तीन घूमते नगर, और उन्हें मिटा सकता था केवल एक बाण। पर उससे पहले भगवान शिव को एक काम करना था। 🏹🙏\n\nएक नगर सोने का, एक चाँदी का और एक लोहे का था, और वे हज़ार वर्षों में केवल एक बार जुड़ते थे। भगवान शिव के रथ के पहिए सूर्य और चंद्रमा बने, और स्वयं भगवान विष्णु उनका बाण बने। फिर भी तीनों नगर सामने नहीं आए, जब तक शिव ने भगवान गणेश का पूजन नहीं किया।\n\nशिव पुराण, रुद्र संहिता, युद्ध खण्ड, अध्याय 1, 8 और 10 के अनुसार।\n\nक्या आप भी कोई नया काम शुरू करने से पहले गणेश जी को याद करते हैं?\n\n#kathaclayhindi #shiva #ganesha #shivpuran #mahadev",
+  "youtube_title": "भगवान शिव ने भी पहले गणेश जी को क्यों पूजा? | शिव पुराण",
+  "youtube_description": "तीन घूमते नगर केवल एक बाण से मिट सकते थे, पर वे तब तक सामने नहीं आए जब तक भगवान शिव ने गणेश जी का पूजन नहीं किया। त्रिपुरारी की कथा, प्यारे 3D क्ले एनिमेशन में।\n\nSources:\n• शिव पुराण, रुद्र संहिता, युद्ध खण्ड, अध्याय 1, 8 और 10 (J. L. Shastri अनुवाद)\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226142.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226149.html\n• https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226151.html\n\n#शिव #गणेश #Shorts",
+  "youtube_tags": [
+   "शिव",
+   "गणेश",
+   "त्रिपुरारी",
+   "त्रिपुर",
+   "शिव पुराण",
+   "महादेव",
+   "Ganesha",
+   "clay animation"
+  ]
+ }
+}

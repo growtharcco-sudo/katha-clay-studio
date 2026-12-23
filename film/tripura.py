@@ -1,6 +1,7 @@
 """Film 011: Tripurari (Shiva Purana, Rudra Samhita, Yuddha Khanda 1, 8, 10). Three cities, one arrow, and Ganesha first.
 Not shown on purpose: no asura, no burning people. Vishnu as the arrow = golden blue light; the voice = light from above."""
 from ganga import *
+from bpy_extras.object_utils import world_to_camera_view
 from cast2 import Ganesha, ganesha_mats
 
 
@@ -60,7 +61,7 @@ class Tripura(Film):
                 if w is s.wsun: tube(ch, sg, [V(0, math.cos(a) * 1.48, math.sin(a) * 1.48), V(0, math.cos(a + .06) * 1.7, math.sin(a + .06) * 1.7), V(0, math.cos(a) * 1.98, math.sin(a) * 1.98)], .13, [1, .75, .05], w)
         # ---- bow (king of mountains), string, arrow of light. They live in Shiva's own space
         b = s.bw = coll('bow', s.root); par = s.S.root; bm_ = clay('bowrock', '#c98b2a', .45, 0, .8, 1.6, metal=.45, prints=False); snow = clay('bowsnow', '#f8f8ff', .6, 0, .5, 2, prints=False, sheen=.6)
-        s.limb = [tube(b, bm_, [Vector()] * 6, .105, [1.25, 1.35, 1.1, .85, .55, .25], par, res=10) for _ in (0, 1)]; s.caps = [[ball(b, snow, (0, 0, 0), (.13, .16, .13), parent=par, sub=3) for _ in range(3)] for _ in (0, 1)]; s.grip = tube(b, G, [Vector()] * 3, .13, parent=par); s.str_ = tube(b, glow('string', '#8dffb0', 3), [Vector()] * 5, .018, parent=par, kind='POLY')
+        s.limb = [tube(b, bm_, [Vector()] * 6, .105, [1.25, 1.35, 1.1, .85, .55, .25], par, res=10) for _ in (0, 1)]; s.caps = [[ball(b, snow, (0, 0, 0), (.13, .16, .13), parent=par, sub=3) for _ in range(3)] for _ in (0, 1)]; s.grip = tube(b, G, [Vector()] * 3, .13, parent=par); s.str_ = tube(b, glow('string', '#5fe08a', 1.4), [Vector()] * 5, .011, parent=par, kind='POLY')
         s.shaft = tube(b, glow('shaft', '#3fa4ff', 4), [Vector()] * 3, .035, parent=par); s.head = tube(b, glow('ahead', '#ffa414', 5), [Vector()] * 4, .15, [.2, 1, .7, .02], par); s.fl = [tube(b, glow('flame%d' % i, ['#ff4a08', '#ff7a10', '#ffb020'][i % 3], 3.2), [Vector()] * 5, .07, [.3, 1, .8, .5, .05], par) for i in range(5)]
         s.ar = coll('arrow', s.root); s.aroot = empty('aroot', s.ar)       # the flying arrow, points to -z in its own frame
         tube(s.ar, D.materials['shaft'], [V(0, 0, 2.4), V(0, 0, 0), V(0, 0, -1.2)], .07, parent=s.aroot); tube(s.ar, D.materials['ahead'], [V(0, 0, -1.0), V(0, 0, -1.3), V(0, 0, -1.8), V(0, 0, -2.5)], .28, [.2, 1, .7, .02], s.aroot); s.tr = [tube(s.ar, D.materials['flame%d' % (i % 5)], [Vector()] * 7, .13, [.5, 1.1, 1, .8, .55, .3, .02], s.aroot) for i in range(12)]
@@ -70,7 +71,21 @@ class Tripura(Film):
     def frame(s, t):
         for c in s.extra: show(c, False)
         for o in (s.emb, s.ash, s.gold): set_points(o, np.zeros((0, 3)), np.zeros(0))
-        s.S.root.rotation_euler = (0, 0, 0); return super().frame(t)
+        s.S.root.rotation_euler = (0, 0, 0); s.cam.data.shift_y = 0; r = super().frame(t); k, p = r; q = [(-1.36, 4.15, s.S.root)]
+        # captions never sit on a deity: pull back and lift the picture until the figures end above the caption
+        if k == 'chariot': q = [(-2.15, 6.0, s.ch)]
+        elif k == 'worship': q.append((-.12, 3.0, s.G.root))
+        elif k in ('cities', 'join', 'hook', 'end') or (k == 'shot' and .20 <= p < .50): q = []
+        if q:
+            bpy.context.view_layer.update(); y = lambda o, h, z: world_to_camera_view(s.sc, s.cam, o.matrix_world @ V(0, h, z)).y - .5
+            lo, hi = min(y(o, a, .45) for a, b, o in q), max(y(o, b, 0) for a, b, o in q); s.lens(max(1., (hi - lo) / ((.79 if k in ('bow', 'shot') else .84) - .30)), lo)
+        elif k == 'cities': s.lens(lerp(1.45, 1.22, ez(pr(p, .56, .8)))); s.cam.data.shift_y = -.045
+        elif k == 'join': s.lens(1.62); s.cam.data.shift_y = -.005
+        return r
+
+    def lens(s, z, lo=None):
+        s.cam.data.angle = 2 * math.atan(math.tan(s.cam.data.angle / 2) * z)
+        if lo is not None: s.cam.data.shift_y = lo / z + .5 - .30
 
     # ------------------------------------------------ parts
     def bow(s, d=0., arrow=1., t=0., grow=1.):
@@ -160,7 +175,7 @@ class Tripura(Film):
         """He holds his aim, patient; the cities keep slipping past each other."""
         for c in (s.S.c, s.kail, s.sea, s.cit): show(c, True)
         a = p * TAU * 1.25; day = .5 + .5 * math.sin(a); s.cosmos(keyp=lerp(2.6, 4.6, day), stars=1.8 * (1 - day), warm=day * .8, sun=(math.cos(a), .15 + .35 * abs(math.sin(a)), -.8)); s.seaclouds(t * 4); yaw = .55; s.shiva_at(yaw=yaw); s.S.root.rotation_euler = (0, -.08, yaw); dr = ez(pr(p, .03, .25)); s.aim(dr, t); hx = s.bow(dr, 1, t); s.S.f.set(blink(T, 1.9), 'stern', smile=.5); s.S.set_locks(t, .18, 0, .3); s.S.head.rotation_euler = (-.08, 0, .28)
-        for i, c in enumerate(s.C): b = p * 7.5 * (1, 1.06, .92)[i] + i * 2.1 + .5; c.at(3.4 + math.cos(b) * (8.5 + i), 8.4 + (1 - i) * 3.4 + 1.3 * math.sin(b * 1.4 + i), -19 + math.sin(b) * 5, .86, t * .5 + i, .08 * math.sin(b))
+        for i, c in enumerate(s.C): b = p * 7.5 * (1, 1.06, .92)[i] + i * 2.1 + .5; c.at(3.4 + math.cos(b) * (8.5 + i), (14.6, 10.4, 7.2)[i] + 1.2  * math.sin(b * 1.4 + i), -19 + math.sin(b) * 5, .86, t * .5 + i, .08 * math.sin(b))
         an = lerp(.22, -.30, ez(p)); r = lerp(8.6, 9.6, p); look(s.cam, V(math.sin(an) * r + .5, lerp(1.5, 1.9, p), math.cos(an) * r), V(.8, 4.0, 0), 56, fstop=4.5, focus=r); s.sky.light(s.sky.fill, V(-4, 3, 8), V(0, 3, 0), '#cdd8ff', 420); s.sky.light(s.sky.pt[0], s.world(hx, 1.7, 1.2), V(0, 0, 0), '#ffa64a', 150)
 
     def sh_voice(s, t, T, p, d):
@@ -176,7 +191,7 @@ class Tripura(Film):
         s.cosmos(keyp=4.4, warm=.75, stars=.8, sun=(.1, .3, -1), key=(-3, 6, 7)); s.seaclouds(t); ap = back(pr(p, .02, .20), .8); s.G.root.location = V(1.62, .55 + .06 * math.sin(t * 1.6), .7); s.G.root.scale = (1.18 * max(ap, .02),) * 3; s.G.root.rotation_euler = (0, 0, -.26); s.G.pose(t, blink(T, 2.0))
         s.shiva_at(-1.75, 0, -.3, .94, yaw=.52); s.S.pose('nam', 'namL', breath=.01 * math.sin(t * 2)); bow_ = .16 * ez(pr(p, .22, .36)) * (1 - ez(pr(p, .5, .64))); s.S.head.rotation_euler = (bow_ * 1.6, 0, 0); s.S.f.set(0 if .24 < p < .56 else 1, 'joy', smile=1.3); s.S.set_locks(t, 0, 0, .12)
         j = back(pr(p, .56, .80), .7); 
-        for i, c in enumerate(s.C): b = t * .8 + i * 2.1; X = np.array((math.cos(b) * 9, 16 + (1 - i) * 3.5, -30 + math.sin(b) * 5)); Y = np.array((.2, 21.0 + (1 - i) * 4.1, -30.)); c.at(*lerp(X, Y, j), .85, t * .4 + i)
+        for i, c in enumerate(s.C): b = t * .8 + i * 2.1; X = np.array((math.cos(b) * 9, 16 + (1 - i) * 3.5, -30 + math.sin(b) * 5)); Y = np.array((.2, 19.6 + (1 - i) * 4.1, -30.)); c.at(*lerp(X, Y, j), .85, t * .4 + i)
         an = lerp(-.16, .10, ez(p)); u = ez(pr(p, .50, .78)); r = lerp(11.4, 12.4, u); look(s.cam, V(.2 + math.sin(an) * r, lerp(2.3, 1.7, u), math.cos(an) * r), V(.2, lerp(2.9, 4.6, u), 0), lerp(50, 58, u), fstop=6.3, focus=r); s.sky.light(s.sky.fill, V(-3, 4, 9), V(0, 2, 0), '#e6ddff', 520); s.sky.light(s.sky.pt[0], V(1.4, 3.2, 3), V(0, 0, 0), '#ffd08a', 90)
         s.face_cam(s.halo, V(1.62, 3.0, -1.3), 2.5 * max(ap, .02), '#ffc36a', 2.0, a=cl(ap)); hit = T - .78 * d; s.petals(t, (0, 3, .5), 1, (9, 9, 6))
         if hit > 0: s.face_cam(s.beam, V(0, 21, -38), 22, '#ffe2a0', 4, a=.9 * math.exp(-hit * .8)); s.gather(t, hit, (.2, 20, -30), 10)
@@ -196,13 +211,13 @@ class Tripura(Film):
             sh = .12 * (1 - q); look(s.cam, V(3.4 * math.cos(q * 2.2), y + lerp(3.4, 2.2, q), z + lerp(8.5, 10.5, q)), V(0, y + .6 + sh * math.sin(t * 47), z - 14), lerp(60, 72, q), roll=lerp(-.35, .25, q)); s.sky.light(s.sky.pt[0], V(0, y + .7, z - 1.2), V(0, 0, 0), '#ff9a3a', 500); s.sky.light(s.sky.fill, V(-8, 24, C[2] + 26), V(*C), '#e6ddff', 9000); s.sky.fill.data.size = 16
         else:
             for c in (s.cit, s.sea, s.kail, s.S.c): show(c, True)
-            q = pr(p, B, 1); age = q * d * (1 - B); s.cosmos(keyp=4.2, warm=ez(q), stars=1.2, sun=(0, .3, -1)); s.seaclouds(t, push=.5 * ez(q)); c = (0, 13., -34.); k = 1 - ez(age / .55)
-            if k > .02: s.tower_at(0, c[1] - 6, c[2], 1.12 * k, t)
+            q = pr(p, B, 1); age = q * d * (1 - B); s.cosmos(keyp=4.2, warm=ez(q), stars=1.2, sun=(0, .3, -1)); s.seaclouds(t, push=.5 * ez(q)); c = (7.5, 13.5, -34.); k = 1 - ez(age / .55)
+            if k > .02: s.tower_at(c[0], c[1] - 6, c[2], 1.12 * k, t)
             else: show(s.cit, False)
             u = s.N[:1500]; a = u[:, 0] * TAU; b = np.arccos(1 - 2 * u[:, 1]); v = (3 + 15 * u[:, 2] ** 1.5); r = v * (1 - np.exp(-age * 1.7)); P = np.stack([c[0] + np.sin(b) * np.cos(a) * r, c[1] + np.cos(b) * r * 1.15 - .55 * age ** 2 * (.4 + u[:, 3]), c[2] + np.sin(b) * np.sin(a) * r * .7], 1); P[:, 0] += .5 * np.sin(t * 1.5 + u[:, 4] * 20) * min(1, age)
             m = 800; set_points(s.ash, P[:m], (.09 + .34 * u[:m, 5] ** 2) * min(1, age * 6)); set_points(s.emb, P[m:], (.05 + .15 * u[m:, 5] ** 2) * np.clip(1.25 - age / (1.4 + 3.6 * u[m:, 6]), 0, 1)); s.face_cam(s.beam, V(c[0], c[1], c[2] - 4), 34 * eo(age / .5) + 1, '#ffcf8a', lerp(16, 3, ez(age)), a=math.exp(-age * .75)); s.face_cam(s.sun, V(*c), 12 * eo(age / .3) + .5, '#fff3d6', 16, a=math.exp(-age * 2.4))
-            s.shiva_at(yaw=2.2); s.S.root.rotation_euler = (0, 0, 2.2); s.S.pose('rest', 'hold'); s.S.set_locks(t, .5 * math.exp(-age), 0, .35); s.S.f.set(1, 'calm'); an = lerp(.12, -.08, ez(q)); sk = .25 * math.exp(-age * 3); look(s.cam, V(1.2 + math.sin(an) * 11 + sk * math.sin(t * 61), 1.9 + sk * math.sin(t * 53), 11), V(.3, 5.2, 0), 58, fstop=8, focus=11)
-            s.sky.light(s.sky.pt[0], V(0, 9, -9), V(0, 0, 0), '#ffb45a', 5200 * math.exp(-age * .9) + 500); s.sky.light(s.sky.fill, V(5, 4, 8), V(0, 3, 0), '#cdd8ff', 380)
+            s.shiva_at(-.9, 0, 0, yaw=1.12); s.S.root.rotation_euler = (0, 0, 1.12); s.S.pose('rest', 'hold'); s.S.head.rotation_euler = (-.16, 0, .22); s.S.set_locks(t, .5 * math.exp(-age), 0, .35); s.S.f.set(1, 'calm'); an = lerp(.12, -.08, ez(q)); sk = .25 * math.exp(-age * 3); look(s.cam, V(1.2 + math.sin(an) * 11 + sk * math.sin(t * 61), 1.9 + sk * math.sin(t * 53), 11), V(.3, 5.2, 0), 58, fstop=8, focus=11)
+            s.sky.light(s.sky.pt[0], V(3, 9, -9), V(0, 0, 0), '#ffb45a', 5200 * math.exp(-age * .9) + 500); s.sky.light(s.sky.fill, V(5, 4, 8), V(0, 3, 0), '#cdd8ff', 380)
 
     def sh_end(s, t, T, p, d):
         """Ganesha first."""
