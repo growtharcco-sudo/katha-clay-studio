@@ -1,0 +1,102 @@
+{
+ "en:hook": {
+  "err": 0.0,
+  "heard": "three moving cities and only one arrow could destroy them.",
+  "dur": 3.54
+ },
+ "en:cities": {
+  "err": 0.0,
+  "heard": "One of gold, one of silver, one of iron, in heaven, in the sky and on earth.",
+  "dur": 5.07
+ },
+ "en:join": {
+  "err": 0.0,
+  "heard": "They joined into one, only once in a thousand years.",
+  "dur": 3.26
+ },
+ "en:chariot": {
+  "err": 0.0,
+  "heard": "So a chariot was built for Lord Shiva. The sun and the moon were its wheels.",
+  "dur": 4.63
+ },
+ "en:bow": {
+  "err": 0.0,
+  "heard": "The king of mountains became his bow. Lord Vishnu became his arrow.",
+  "dur": 4.25
+ },
+ "en:wait": {
+  "err": 0.0,
+  "heard": "Shiva took aim, but the cities would not come into line.",
+  "dur": 3.29
+ },
+ "en:voice": {
+  "err": 0.0,
+  "heard": "Then a voice spoke from the sky. First, worship Ganesha.",
+  "dur": 3.6
+ },
+ "en:worship": {
+  "err": 0.1,
+  "heard": "So Shiva worshipped Ganesha and the three series became one.",
+  "dur": 3.9
+ },
+ "en:shot": {
+  "err": 0.083,
+  "heard": "One arrow bright as countless suns, and the series turned to ash.",
+  "dur": 4.04
+ },
+ "en:end": {
+  "err": 0.0,
+  "heard": "Even Shiva began with Ganesha, Har Har Mahadev.",
+  "dur": 3.47
+ },
+ "hi:hook": {
+  "err": 0.143,
+  "heard": "तीन गूमते हुए नगर और उने मिता सक्ता ता केवल एक बान.",
+  "dur": 4.25
+ },
+ "hi:cities": {
+  "err": 0.065,
+  "heard": "एक सोने का एक चान्दिका एक लोहे का स्वर्ग में आकाश में और दर्ती पर.",
+  "dur": 5.49
+ },
+ "hi:join": {
+  "err": 0.053,
+  "heard": "वे हाजार वर्शो में केवल एक बार जूरते थे",
+  "dur": 3.33
+ },
+ "hi:chariot": {
+  "err": 0.029,
+  "heard": "तब भग्वान शिवके लिए, एक रथ बना सुर्यर, और चंद्रमा उसके पहिए बने.",
+  "dur": 5.29
+ },
+ "hi:bow": {
+  "err": 0.036,
+  "heard": "पर्वत्राज उनका दनुश बने और भेग्वान विश्नु उनका बान.",
+  "dur": 4.27
+ },
+ "hi:wait": {
+  "err": 0.045,
+  "heard": "शिव ने निशाना सादाः पर तीनो नगर सामने नहीं आए.",
+  "dur": 3.67
+ },
+ "hi:voice": {
+  "err": 0.048,
+  "heard": "तभी आकाश्वानी होई पहले गनेश की पुजा की जे.",
+  "dur": 3.77
+ },
+ "hi:worship": {
+  "err": 0.0,
+  "heard": "शिव ने गनेश का पूजन किया और तीनो नगर एक हो गए.",
+  "dur": 3.95
+ },
+ "hi:shot": {
+  "err": 0.065,
+  "heard": "एक भान, अंगिनत सूर्यो जैसा, तेजस्वी और तीनो नगर भस्म हो गए.",
+  "dur": 4.86
+ },
+ "hi:end": {
+  "err": 0.042,
+  "heard": "स्वायम शिवने भी पहले गनेश को पुजा हर-हर महादेव.",
+  "dur": 3.87
+ }
+}

@@ -137,7 +137,9 @@ class Shiva:
     POSES = {   # (elbow, wrist, hand rotation (pitch x, yaw y, roll z)) for right hand (viewer's left) and left hand
         'rest': ((-.92, 1.02, .12), (-.86, .52, .34), (3.0, 0, .1)), 'bless': ((-1.02, 1.0, .38), (-1.02, 1.58, .66), (0, 0, .08)),
         'open': ((-1.12, 1.18, .1), (-1.55, 1.52, .38), (-.6, 0, .75)), 'up': ((-1.05, 1.75, .1), (-1.12, 2.55, .22), (0, 0, .2)),
-        'hold': ((.98, 1.08, .28), (1.24, 1.42, .52), (.2, 0, -.1)), 'restL': ((.92, 1.02, .12), (.86, .52, .34), (3.0, 0, -.1)), 'openL': ((1.12, 1.18, .1), (1.55, 1.52, .38), (-.6, 0, -.75))}
+        'hold': ((.98, 1.08, .28), (1.24, 1.42, .52), (.2, 0, -.1)), 'restL': ((.92, 1.02, .12), (.86, .52, .34), (3.0, 0, -.1)), 'openL': ((1.12, 1.18, .1), (1.55, 1.52, .38), (-.6, 0, -.75)),
+        'nockR': ((-.62, 1.22, .66), (.62, 1.62, .98), (.3, 0, -1.3)), 'drawR': ((-1.12, 1.62, .42), (-.36, 1.64, .98), (.3, 0, -1.4)), 'bowL': ((1.10, 1.46, .62), (1.72, 1.60, .96), (.2, 0, -.3)),
+        'nam': ((-.74, 1.02, .46), (-.085, 1.34, .84), (-.25, 0, -.12)), 'namL': ((.74, 1.02, .46), (.085, 1.34, .84), (-.25, 0, .12))}
 
     def pose(s, right='rest', left='hold', r2=None, p=0., breath=0.):
         for (k, t, hd), nm, n2 in zip(s.arms, (right, left), (r2, None)):
@@ -146,7 +148,9 @@ class Shiva:
             sh = np.array((k * .50, 1.50, .0)); w = w + np.array((0, breath, 0))
             retube(t, [V(*sh), V(*(sh * .45 + e * .55 + np.array((k * .06, .03, 0)))), V(*e), V(*(e * .45 + w * .55)), V(*w)])
             hd.location = V(*w); d = V(*(w - e)); up = Vector((0, 0, 1)); hd.rotation_euler = (rot[0], -rot[2], rot[1])
+            br = hd.children[-1]; br.rotation_mode = 'QUATERNION'; br.rotation_quaternion = hd.rotation_euler.to_quaternion().inverted() @ d.to_track_quat('Z', 'Y') if nm in ('nam', 'namL') else (1, 0, 0, 0)      # folded hands: the bracelet follows the forearm
         s.tri.location = V(1.24, 0, .68) if left == 'hold' else V(1.75, 0, -.55)
+        for o in s.tri.children: o.hide_render = left in ('bowL', 'namL')
 
     def set_locks(s, t, spread=0., lift=0., wind=.12, seed=0, tip=None):
         """Loose locks: hang on the shoulders; `spread` 0..1 fans them out like a crown, `lift` raises them, wind moves them."""

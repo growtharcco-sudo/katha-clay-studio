@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Baloo;font-weight:800;src:url(../fonts/fontsource-baloo-2-5.3.0/package/files/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Baloo;font-weight:800;src:url(../fonts/fontsource-baloo-2-5.3.0/package/files/baloo-2-devanagari-800-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF}
+html,body{margin:0;background:transparent;overflow:hidden}#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Baloo;font-weight:800;color:#fff;text-align:center}
+#s>*{position:absolute}.o{-webkit-text-stroke:15px rgba(18,12,38,.94);paint-order:stroke fill;filter:drop-shadow(0 9px 12px rgba(5,3,20,.45))}
+#cap{left:50px;width:980px;top:1395px;font-size:88px;line-height:1.08;transform:translateY(-50%)}#cap span{display:inline-block;margin:0 .11em;white-space:nowrap}#cap .h{color:#ffc52e}
+#ti{left:30px;width:1020px;top:215px;line-height:.98}#ti div{white-space:nowrap;display:block}#ti .l{display:inline-block}
+#cnt{left:0;width:1080px;top:140px}#cnt .n{font-size:165px;line-height:.9;font-variant-numeric:tabular-nums;color:#ffc52e}#cnt .d{font-size:62px;letter-spacing:.12em}
+#src{left:60px;width:960px;top:1545px;font-size:32px;font-weight:800;-webkit-text-stroke:8px rgba(18,12,38,.85);paint-order:stroke fill}
+#pill{padding:9px 36px 5px;border-radius:60px;background:#fff6e6;color:#2a1b45;font-size:46px;white-space:nowrap;box-shadow:0 8px 0 rgba(30,15,60,.35)}
+#fl{inset:0;background:#fff8e6}#big{left:0;width:1080px;top:1330px;line-height:1.02}#big div{white-space:nowrap}
+#vg{inset:0;background:radial-gradient(ellipse 78% 68% at 50% 45%,transparent 60%,rgba(8,4,28,.42) 100%)}
+svg{left:0;top:0}
+</style><div id="s"><div id="vg"></div><svg id="sv" width="1080" height="1920"></svg><div id="fl"></div><div id="ti" class="o"></div><div id="cnt" class="o"><div class="d"></div><div class="n"></div></div><div id="pill"></div><div id="cap" class="o"></div><div id="src"></div><div id="big" class="o"></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),eo=p=>1-Math.pow(1-cl(p),3),ez=p=>{p=cl(p);return p*p*(3-2*p)},bk=p=>{p=cl(p)-1;return p*p*(2.9*p+1.9)+1},lerp=(a,b,p)=>a+(b-a)*p;
+let TL,UI,lang,key;
+let TL_FX={};window.init=(tl,ui,l)=>{TL=tl;TL_FX=ui.fx||{};UI=ui[l];lang=l;key=null;
+ $('ti').innerHTML=UI.title.map((r,i)=>`<div style="font-size:${r[1]}px;color:${r[2]}">`+(l=='hi'?r[0].split(' ').map(w=>`<span class="l">${w}</span>`).join(' '):[...r[0]].map(c=>c==' '?'&nbsp;':`<span class="l">${c}</span>`).join(''))+'</div>').join('');
+ $('big').innerHTML=UI.end.map(r=>`<div style="font-size:${r[1]}px;color:${r[2]}">${r[0]}</div>`).join('');$("cnt").children[0].textContent=UI.day;fit($('ti'),1010);fit($('big'),1010)};
+function fit(e,m){[...e.children].forEach(d=>{const r=document.createRange();r.selectNodeContents(d);const w=r.getBoundingClientRect().width;if(w>m)d.style.fontSize=parseFloat(d.style.fontSize)*m/w+'px'})}
+const S=k=>TL.lines[k].s0,E=k=>Math.min(TL.lines[k].s1,TL.dur),A=(k,f)=>lerp(S(k),E(k),f);
+// Everything film-specific comes from ui.json: UI.fx = {counter:[shot,a,b,from,to], speed:[[shot,a,b,cx,cy]], hits:[[shot,frac,cx,cy,white]]}
+window.draw=t=>{const FX=TL_FX;
+ const he=E('hook')-.12,to=1-pr(t,he-.2,he);$('ti').style.opacity=to;[...$('ti').querySelectorAll('.l')].forEach((e,i)=>{const p=bk(pr(t,-.30+i*.012,.12+i*.018)),w=Math.sin(t*5-i*.5)*4;e.style.transform=`translateY(${(1-p)*-60+w}px) scale(${lerp(1.25,1,p)})`});
+ if(FX.counter){const [k,a,b,x,y]=FX.counter,ca=A(k,a),cb=A(k,b),ce=E(k)-.15,co=pr(t,ca-.15,ca+.05)*(1-pr(t,ce,ce+.12));$('cnt').style.opacity=co;$('cnt').children[1].textContent=Math.round(lerp(x,y,Math.pow(pr(t,ca,cb),1.6)));const d=pr(t,cb,cb+.3);$('cnt').style.transform=`scale(${1+.22*Math.sin(d*Math.PI)})`}else $('cnt').style.opacity=0;
+ let sv='';for(const [k,a,b,cx,cy] of FX.speed||[]){const t0=A(k,a),t1=A(k,b);if(t>=t0&&t<t1){const sp=pr(t,t0,t0+.25)*pr(t1-t,0,.12);for(let i=0;i<34;i++){const r=(i*.61803+Math.floor(t*15)*.377)%1,g=i/34*6.283+r*.2,q=lerp(1150,760,sp*r);sv+=`<path d="M${cx+Math.cos(g-.006)*1400} ${cy+Math.sin(g-.006)*1400}L${cx+Math.cos(g+.006)*1400} ${cy+Math.sin(g+.006)*1400}L${cx+Math.cos(g)*q} ${cy+Math.sin(g)*q}Z" fill="#fff" opacity="${.5*sp}"/>`}}}
+ let fl=0;for(const [k,f,cx,cy,w,col] of FX.hits||[]){const q=t-A(k,f);if(q>0&&q<.9)for(let i=0;i<3;i++){const p=eo(pr(q,i*.09,.75+i*.09));sv+=`<circle cx="${cx}" cy="${cy}" r="${40+p*1150}" fill="none" stroke="${col||'#fff3d0'}" stroke-width="${lerp(40,0,p)}" opacity="${(1-p)*.85}"/>`}
+  if(q>-.03&&q<.7)fl=Math.max(fl,w*(q<.03?1:Math.pow(1-pr(q,.03,.12+.5*w),2)))}
+ $('sv').innerHTML=sv;$('fl').style.opacity=fl;
+ // name pill
+ let pl=UI.pills.find(p=>t>=A(p[1],p[2])&&t<A(p[1],p[3]));if(pl){const a=A(pl[1],pl[2]),b=A(pl[1],pl[3]),p=bk(pr(t,a,a+.3))*(1-pr(t,b-.15,b));$('pill').textContent=pl[0];$('pill').style.opacity=cl(p*2);$('pill').style.left=pl[4]+'px';$('pill').style.top=pl[5]+'px';$('pill').style.transform=`translate(-50%,-50%) scale(${lerp(.4,1,p)})`}else $('pill').style.opacity=0;
+ // captions: word by word, the key words pop
+ const C=TL.cap[lang],k=t<E('hook')?-1:C.findIndex(c=>t>=c.t0&&t<c.t1),cap=$('cap');if(k<0)cap.style.opacity=0;else{const c=C[k],ws=c.words.filter(w=>!w.br);if(key!==k){key=k;cap.innerHTML=ws.map(w=>`<span class="${w.hl?'h':''}">${w.w}</span>`).join(' ')}cap.style.opacity=pr(c.t1-t,0,.08);[...cap.children].forEach((e,i)=>{const p=pr(t,ws[i].t-.09,ws[i].t+.12),b=bk(p);e.style.opacity=cl(p*2.5);e.style.transform=`translateY(${(1-b)*34}px) scale(${lerp(.7,1,b)*(ws[i].hl?1.06:1)}) rotate(${(1-b)*(i%2?5:-5)}deg)`})}
+$('src').textContent=((TL.lines[Object.keys(TL.lines).filter(k=>t>=S(k)).pop()||'hook']||{})['src_'+lang])||UI.src;
+ const so=t>E('hook')+.3&&t<S('end')-.2;$('src').style.opacity=so?.92*pr(t,E('hook')+.3,E('hook')+.6)*(1-pr(t,S('end')-.4,S('end')-.2)):0;
+ const eb=TL.lines.end.t0;[...$('big').children].forEach((e,i)=>{const p=bk(pr(t,eb+i*(TL.lines.end.dur[lang]*.52)-.05,eb+i*(TL.lines.end.dur[lang]*.52)+.32));e.style.opacity=cl(p*2);e.style.transform=`scale(${lerp(1.22,1,p)})`});
+};
+</script>

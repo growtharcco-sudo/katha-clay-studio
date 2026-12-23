@@ -1,0 +1,102 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "en": "Three moving cities. And only one arrow could destroy them.",
+   "hi": "तीन घूमते हुए नगर। और उन्हें मिटा सकता था, केवल एक बाण।",
+   "cap_en": "*Three* moving *cities.* | And only *one arrow* | could destroy them.",
+   "cap_hi": "*तीन* घूमते हुए *नगर।* | और उन्हें मिटा सकता था, | केवल *एक बाण।*",
+   "gap": 0.25
+  },
+  {
+   "id": "cities",
+   "en": "One of gold, one of silver, one of iron. In heaven, in the sky, and on earth.",
+   "hi": "एक सोने का, एक चाँदी का, एक लोहे का। स्वर्ग में, आकाश में, और धरती पर।",
+   "cap_en": "One of *gold,* | one of *silver,* | one of *iron.* | In *heaven,* in the *sky,* | and on *earth.*",
+   "cap_hi": "एक *सोने का,* | एक *चाँदी का,* | एक *लोहे का।* | *स्वर्ग* में, *आकाश* में, | और *धरती* पर।",
+   "gap": 0.25,
+   "src_en": "Shiva Purana, Yuddha Khanda 1",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 1"
+  },
+  {
+   "id": "join",
+   "en": "They joined into one, only once in a thousand years.",
+   "hi": "वे हज़ार वर्षों में, केवल एक बार जुड़ते थे।",
+   "cap_en": "They *joined into one,* | only *once* | in a *thousand years.*",
+   "cap_hi": "वे *हज़ार वर्षों* में, | केवल *एक बार* जुड़ते थे।",
+   "gap": 0.35,
+   "src_en": "Shiva Purana, Yuddha Khanda 1",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 1"
+  },
+  {
+   "id": "chariot",
+   "en": "So a chariot was built for Lord Shiva. The sun and the moon were its wheels.",
+   "hi": "तब भगवान शिव के लिए एक रथ बना। सूर्य और चंद्रमा उसके पहिए बने।",
+   "cap_en": "So a *chariot* was built | for *Lord Shiva.* | The *sun* and the *moon* | were its *wheels.*",
+   "cap_hi": "तब भगवान शिव के लिए | एक *रथ* बना। | *सूर्य और चंद्रमा* | उसके *पहिए* बने।",
+   "gap": 0.25,
+   "src_en": "Shiva Purana, Yuddha Khanda 8",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 8"
+  },
+  {
+   "id": "bow",
+   "en": "The king of mountains became his bow. Lord Vishnu became his arrow.",
+   "hi": "पर्वतराज उनका धनुष बने, और भगवान विष्णु उनका बाण।",
+   "cap_en": "The *king of mountains* | became his *bow.* | *Lord Vishnu* | became his *arrow.*",
+   "cap_hi": "*पर्वतराज* | उनका *धनुष* बने, | और *भगवान विष्णु* | उनका *बाण।*",
+   "gap": 0.3,
+   "src_en": "Shiva Purana, Yuddha Khanda 8",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 8"
+  },
+  {
+   "id": "wait",
+   "en": "Shiva took aim. But the cities would not come into line.",
+   "hi": "शिव ने निशाना साधा। पर तीनों नगर सामने नहीं आए।",
+   "cap_en": "Shiva *took aim.* | But the cities | *would not* come into line.",
+   "cap_hi": "शिव ने *निशाना* साधा। | पर तीनों नगर | *सामने नहीं आए।*",
+   "gap": 0.4,
+   "src_en": "Shiva Purana, Yuddha Khanda 10",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 10",
+   "dark": true
+  },
+  {
+   "id": "voice",
+   "en": "Then a voice spoke from the sky. First, worship Ganesha.",
+   "hi": "तभी आकाशवाणी हुई। पहले गणेश की पूजा कीजिए।",
+   "cap_en": "Then *a voice* spoke | from the sky. | *First, worship Ganesha.*",
+   "cap_hi": "तभी *आकाशवाणी* हुई। | *पहले गणेश की* | *पूजा कीजिए।*",
+   "gap": 0.35,
+   "src_en": "Shiva Purana, Yuddha Khanda 10",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 10"
+  },
+  {
+   "id": "worship",
+   "en": "So Shiva worshipped Ganesha. And the three cities became one.",
+   "hi": "शिव ने गणेश का पूजन किया। और तीनों नगर एक हो गए।",
+   "cap_en": "So Shiva | *worshipped Ganesha.* | And the *three cities* | *became one.*",
+   "cap_hi": "शिव ने *गणेश का* | *पूजन* किया। | और *तीनों नगर* | *एक हो गए।*",
+   "gap": 0.35,
+   "src_en": "Shiva Purana, Yuddha Khanda 10",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 10"
+  },
+  {
+   "id": "shot",
+   "en": "One arrow, bright as countless suns. And the cities turned to ash.",
+   "hi": "एक बाण, अनगिनत सूर्यों जैसा तेजस्वी। और तीनों नगर भस्म हो गए।",
+   "cap_en": "*One arrow,* | bright as | *countless suns.* | And the cities | *turned to ash.*",
+   "cap_hi": "*एक बाण,* | *अनगिनत सूर्यों* | जैसा तेजस्वी। | और तीनों नगर | *भस्म* हो गए।",
+   "gap": 0.8,
+   "src_en": "Shiva Purana, Yuddha Khanda 10",
+   "src_hi": "शिव पुराण, युद्ध खण्ड 10",
+   "dark": true
+  },
+  {
+   "id": "end",
+   "en": "Even Shiva began with Ganesha. Har Har Mahadev!",
+   "hi": "स्वयं शिव ने भी, पहले गणेश को पूजा। हर हर महादेव!",
+   "cap_en": "",
+   "cap_hi": "",
+   "gap": 0
+  }
+ ]
+}

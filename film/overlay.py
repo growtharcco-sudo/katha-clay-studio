@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); W, lang = sys.argv[1].rstrip('/'
 TL, UI = json.load(open(f'{W}/timeline.json')), json.load(open(f'{W}/ui.json'))
 with sync_playwright() as p:
     ex = next((c for c in ('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable') if os.path.exists(c)), None)
-    b = p.chromium.launch(executable_path=ex, args=['--no-sandbox', '--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920}); pg.goto(f'file://{H}/overlay.html'); pg.evaluate("document.fonts.load('800 40px Baloo','अ a').then(()=>document.fonts.ready).then(()=>1)")
+    b = p.chromium.launch(executable_path=ex, args=['--no-sandbox', '--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920}); pg.goto('file://' + H + '/' + UI.get('overlay', 'overlay.html')); pg.evaluate("document.fonts.load('800 40px Baloo','अ a').then(()=>document.fonts.ready).then(()=>1)")
     pg.evaluate('([a,b,c])=>init(a,b,c)', [TL, UI, lang]); shot = lambda t: (pg.evaluate(f'draw({t})'), pg.screenshot(type='png', omit_background=True))[1]
     if sys.argv[3] == '--still':
         from PIL import Image; import io
