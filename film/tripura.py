@@ -192,7 +192,7 @@ class Tripura(Film):
         s.shiva_at(-1.75, 0, -.3, .94, yaw=.52); s.S.pose('nam', 'namL', breath=.01 * math.sin(t * 2)); bow_ = .16 * ez(pr(p, .22, .36)) * (1 - ez(pr(p, .5, .64))); s.S.head.rotation_euler = (bow_ * 1.6, 0, 0); s.S.f.set(0 if .24 < p < .56 else 1, 'joy', smile=1.3); s.S.set_locks(t, 0, 0, .12)
         j = back(pr(p, .56, .80), .7); 
         for i, c in enumerate(s.C): b = t * .8 + i * 2.1; X = np.array((math.cos(b) * 9, 16 + (1 - i) * 3.5, -30 + math.sin(b) * 5)); Y = np.array((.2, 19.6 + (1 - i) * 4.1, -30.)); c.at(*lerp(X, Y, j), .85, t * .4 + i)
-        an = lerp(-.16, .10, ez(p)); u = ez(pr(p, .50, .78)); r = lerp(11.4, 12.4, u); look(s.cam, V(.2 + math.sin(an) * r, lerp(2.3, 1.7, u), math.cos(an) * r), V(.2, lerp(2.9, 4.6, u), 0), lerp(50, 58, u), fstop=6.3, focus=r); s.sky.light(s.sky.fill, V(-3, 4, 9), V(0, 2, 0), '#e6ddff', 520); s.sky.light(s.sky.pt[0], V(1.4, 3.2, 3), V(0, 0, 0), '#ffd08a', 90)
+        an = lerp(-.16, .10, ez(p)); u = ez(pr(p, .50, .78)); r = lerp(12.8, 13.2, u); look(s.cam, V(.2 + math.sin(an) * r, lerp(2.3, 1.7, u), math.cos(an) * r), V(.2, lerp(2.9, 4.6, u), 0), lerp(50, 58, u), fstop=6.3, focus=r); s.sky.light(s.sky.fill, V(-3, 4, 9), V(0, 2, 0), '#e6ddff', 520); s.sky.light(s.sky.pt[0], V(1.4, 3.2, 3), V(0, 0, 0), '#ffd08a', 90)
         s.face_cam(s.halo, V(1.62, 3.0, -1.3), 2.5 * max(ap, .02), '#ffc36a', 2.0, a=cl(ap)); hit = T - .78 * d; s.petals(t, (0, 3, .5), 1, (9, 9, 6))
         if hit > 0: s.face_cam(s.beam, V(0, 21, -38), 22, '#ffe2a0', 4, a=.9 * math.exp(-hit * .8)); s.gather(t, hit, (.2, 20, -30), 10)
 
@@ -201,14 +201,14 @@ class Tripura(Film):
         A, B = .20, .50; C = (0, 13., -120.)
         if p < A:
             for c in (s.S.c, s.kail, s.sea): show(c, True)
-            q = p / A; s.cosmos(keyp=4.4, stars=1.6); s.shiva_at(yaw=.10); rel = q > .62; s.aim(1 if not rel else .9, t); s.S.f.set(1, 'stern'); s.S.set_locks(t, .5 if rel else .25, .1, .4); s.S.head.rotation_euler = (0, 0, .22); hx = s.bow(1 if not rel else 0, 0 if rel else 1, t); s.seaclouds(t)
+            q = p / A; s.cosmos(keyp=4.4, stars=1.6); s.shiva_at(yaw=.10); rel = q > .62; s.aim(1 if not rel else .9, t); s.S.f.set(1, 'stern'); s.S.set_locks(t, .20 + .10 * ez(pr(q, .62, 1)), .1, .3); s.S.head.rotation_euler = (0, 0, .22); hx = s.bow(1 if not rel else 0, 0 if rel else 1, t); s.seaclouds(t)
             look(s.cam, V(lerp(2.9, 3.5, q), 3.0, lerp(5.2, 4.4, q)), V(.55, 3.15, .5), 50, roll=.05 * math.sin(t * 50) * (1 if rel else .2), fstop=2.2, focus=5); s.sky.light(s.sky.fill, V(-2, 4, 7), V(0, 3, 0), '#cdd8ff', 320); s.sky.light(s.sky.pt[0], s.world(hx, 1.7, 1.3), V(0, 0, 0), '#ffa64a', 200 + 120 * rel)
         elif p < B:
             for c in (s.ar, s.cit, s.sea, s.whoosh): show(c, True)
             q = pr(p, A, B); s.cosmos(keyp=4.2, stars=2.0); z = lerp(26, C[2] + 9, q ** 1.7); y = lerp(9, 12.5, q); s.aroot.location = V(0, y, z); s.aroot.rotation_euler = (0, t * 9, 0); s.aroot.scale = (1.35,) * 3; s.tower_at(0, C[1] - 7, C[2], 1.5, t); s.seaclouds(t)
-            for i, f in enumerate(s.tr): a = i / 12 * TAU; retube(f, [V(math.cos(a + u * 4) * (.10 + .34 * u) * (1 + .3 * math.sin(t * 20 + i)), math.sin(a + u * 4) * (.10 + .34 * u), -1.7 + u * (5.2 + 1.2 * math.sin(i * 5 + t * 9))) for u in np.linspace(0, 1, 7)])
+            for i, f in enumerate(s.tr): a = i / 12 * TAU; retube(f, [V(math.cos(a + u * 4) * (.10 + .34 * u) * (1 + .3 * math.sin(t * 20 + i)), math.sin(a + u * 4) * (.10 + .34 * u), -1.7 + u * (3.0 + .8 * math.sin(i * 5 + t * 9))) for u in np.linspace(0, 1, 7)])
             for o, a, r, u in s.wh: o.location = V(math.cos(a) * r * .8, y + math.sin(a) * r * .8, z + 12 - (u * 90 + 0) % 90 - 0); o.rotation_euler = (0, 0, a)
-            sh = .12 * (1 - q); look(s.cam, V(3.4 * math.cos(q * 2.2), y + lerp(3.4, 2.2, q), z + lerp(8.5, 10.5, q)), V(0, y + .6 + sh * math.sin(t * 47), z - 14), lerp(60, 72, q), roll=lerp(-.35, .25, q)); s.sky.light(s.sky.pt[0], V(0, y + .7, z - 1.2), V(0, 0, 0), '#ff9a3a', 500); s.sky.light(s.sky.fill, V(-8, 24, C[2] + 26), V(*C), '#e6ddff', 9000); s.sky.fill.data.size = 16
+            sh = .12 * (1 - q); look(s.cam, V(3.4 * math.cos(q * 2.2), y + lerp(3.4, 2.2, q), z + lerp(8.5, 10.5, q)), V(0, y + .6 + sh * math.sin(t * 47), z - 14), lerp(60, 72, q), roll=lerp(-.35, .25, q)); s.cam.data.shift_y = lerp(-.21, -.10, ez(q)); s.sky.light(s.sky.pt[0], V(0, y + .7, z - 1.2), V(0, 0, 0), '#ff9a3a', 500); s.sky.light(s.sky.fill, V(-8, 24, C[2] + 26), V(*C), '#e6ddff', 9000); s.sky.fill.data.size = 16
         else:
             for c in (s.cit, s.sea, s.kail, s.S.c): show(c, True)
             q = pr(p, B, 1); age = q * d * (1 - B); s.cosmos(keyp=4.2, warm=ez(q), stars=1.2, sun=(0, .3, -1)); s.seaclouds(t, push=.5 * ez(q)); c = (7.5, 13.5, -34.); k = 1 - ez(age / .55)
