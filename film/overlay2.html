@@ -35,6 +35,6 @@ window.draw=t=>{const FX=TL_FX;
  const C=TL.cap[lang],k=t<E('hook')?-1:C.findIndex(c=>t>=c.t0&&t<c.t1&&c.t0>=E('hook')-.05),cap=$('cap');if(k<0)cap.style.opacity=0;else{const c=C[k],ws=c.words.filter(w=>!w.br);if(key!==k){key=k;cap.innerHTML=ws.map(w=>`<span class="${w.hl?'h':''}">${w.w}</span>`).join(' ')}cap.style.opacity=pr(c.t1-t,0,.08);[...cap.children].forEach((e,i)=>{const p=pr(t,ws[i].t-.09,ws[i].t+.12),b=bk(p);e.style.opacity=cl(p*2.5);e.style.transform=`translateY(${(1-b)*34}px) scale(${lerp(.7,1,b)*(ws[i].hl?1.06:1)}) rotate(${(1-b)*(i%2?5:-5)}deg)`})}
 $('src').textContent=((TL.lines[Object.keys(TL.lines).filter(k=>t>=S(k)).pop()||'hook']||{})['src_'+lang])||UI.src;
  const so=t>E('hook')+.3&&t<S('end')-.2;$('src').style.opacity=so?.92*pr(t,E('hook')+.3,E('hook')+.6)*(1-pr(t,S('end')-.4,S('end')-.2)):0;
- const eb=TL.lines.end.t0;[...$('big').children].forEach((e,i)=>{const p=bk(pr(t,eb+i*(TL.lines.end.dur[lang]*.52)-.05,eb+i*(TL.lines.end.dur[lang]*.52)+.32));e.style.opacity=cl(p*2);e.style.transform=`scale(${lerp(1.22,1,p)})`});
+ const eb=TL.lines.end.t0;[...$('big').children].forEach((e,i)=>{const p=bk(pr(t,eb+i*(TL.lines.end.dur[lang]*.52)-.05,eb+i*(TL.lines.end.dur[lang]*.52)+.32));e.style.opacity=cl(p*2);e.style.transform=`scale(${lerp(.84,1,p)})`});
 };
 </script>
